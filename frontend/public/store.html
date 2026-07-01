@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.9) 100%),
+      radial-gradient(50% 60% at 92% 25%, rgba(217,52,43,0.14) 0%, rgba(246,232,189,0) 60%)}
+
+  .banner{margin-top:20px;padding:22px 26px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(100deg,var(--green-deep),var(--green));color:var(--cream);border:1px solid rgba(5,59,34,.24);box-shadow:0 24px 60px rgba(5,59,34,.18)}
+  .banner .k{font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;font-size:22px;text-transform:uppercase}
+  .banner p{margin:4px 0 0;font-size:14px;color:rgba(246,232,189,.82)}
+  .banner .pill{background:rgba(3,25,15,.5);border-color:rgba(246,232,189,.28);color:var(--cream)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+  .prod{border-radius:22px;overflow:hidden;background:rgba(255,241,201,.96);border:1px solid rgba(5,59,34,.14);transition:transform .3s ease, box-shadow .3s ease;display:flex;flex-direction:column}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(5,59,34,.16)}
+  .prod .art-panel{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .prod .art-panel .obj{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.4)}
+  .prod .art-panel .badge{position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:99px;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:11px;text-transform:uppercase;background:var(--red);color:#fff}
+  .prod .art-panel .badge.soon{background:rgba(5,59,34,.75);color:var(--cream)}
+  .prod .body{padding:18px 20px 22px}
+  .prod .cat{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800}
+  .prod h3{margin:6px 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep);line-height:1}
+  .prod .price{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--green-deep);font-size:20px;letter-spacing:.02em}
+  .prod .price s{color:rgba(5,59,34,.45)}
+  .prod .swatches{display:flex;gap:6px;margin:10px 0 14px}
+  .prod .sw{width:20px;height:20px;border-radius:99px;border:2px solid rgba(5,59,34,.22);cursor:pointer;transition:transform .2s}
+  .prod .sw:hover{transform:scale(1.15)}
+  .prod .sw.green{background:var(--green-deep)}
+  .prod .sw.cream{background:var(--cream)}
+  .prod .sw.red{background:var(--red)}
+  .prod .sw.ink{background:var(--ink)}
+  .prod .foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .prod .add{flex:1;height:44px;border-radius:99px;background:var(--green-deep);color:var(--cream);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:13px;text-transform:uppercase;border:none;cursor:pointer;transition:transform .2s, background .2s}
+  .prod .add:hover{transform:translateY(-1px);background:var(--green)}
+  .prod .add.disabled{background:rgba(5,59,34,.15);color:rgba(5,59,34,.6);cursor:not-allowed}
+  .prod .heart{width:44px;height:44px;border-radius:99px;border:1.5px solid rgba(5,59,34,.24);display:flex;align-items:center;justify-content:center;background:transparent;color:var(--green-deep);cursor:pointer;transition:background .2s}
+  .prod .heart:hover{background:rgba(5,59,34,.06)}
+
+  /* mock product visuals */
+  .obj-tee{width:60%;height:65%;background:var(--green-deep);border-radius:20px 20px 40px 40px / 8px 8px 40px 40px;position:relative}
+  .obj-tee:before,.obj-tee:after{content:"";position:absolute;top:-4px;width:32%;height:22%;background:var(--green-deep);border-radius:20px 20px 0 0}
+  .obj-tee:before{left:-14%;transform:rotate(-12deg)}
+  .obj-tee:after{right:-14%;transform:rotate(12deg)}
+  .obj-tote{width:56%;height:60%;background:var(--cream-soft);border:2px solid var(--green-deep);border-radius:0 0 8px 8px;position:relative}
+  .obj-tote:before,.obj-tote:after{content:"";position:absolute;top:-32%;width:8px;height:36%;border:2px solid var(--green-deep);border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+  .obj-tote:before{left:22%}.obj-tote:after{right:22%}
+  .obj-cap{width:60%;height:40%;background:var(--green-deep);border-radius:50% 50% 8px 8px / 100% 100% 8px 8px;position:relative}
+  .obj-cap:after{content:"";position:absolute;bottom:-10px;left:-14%;width:130%;height:22px;background:var(--green-deep);border-radius:0 0 40% 40%/0 0 100% 100%}
+
+  @media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="store" data-theme="light"></div>
+
+<main data-testid="store-page">
+  <section class="hero-wrap" data-testid="store-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> Wear It · Support Sudan</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="store-title">Store.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Every piece is a small campaign — profits go straight into the Sudan pot via Sadagaat and Ethar.
+      Coming to Shopify shortly.
+    </p>
+    <div class="banner reveal">
+      <div>
+        <div class="k">100% of profit · to Sudan</div>
+        <p>Every tee, cap and tote sold covers roughly one family food pack via our delivery partners.</p>
+      </div>
+      <span class="pill on-dark">Coming soon · Placeholder pricing</span>
+    </div>
+  </section>
+
+  <section data-testid="products">
+    <p class="sec-kick reveal">Drop 01 · Founding Merch</p>
+    <h2 class="sec-title reveal">The uniform of the movement.</h2>
+    <div class="grid">
+      <div class="prod reveal" data-testid="prod-tee">
+        <div class="art-panel" style="background:linear-gradient(160deg,var(--cream-soft),var(--cream))">
+          <div class="badge">Bestseller</div>
+          <div class="obj obj-tee" aria-hidden="true"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Apparel · Unisex</div>
+          <h3>Nile Active Tee</h3>
+          <div class="price">£24 <s>£28</s></div>
+          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span><span class="sw ink"></span></div>
+          <div class="foot">
+            <button class="add" data-testid="add-tee">Add to bag</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod reveal" data-testid="prod-tote">
+        <div class="art-panel" style="background:linear-gradient(160deg,#F4B7B3,var(--cream))">
+          <div class="badge">New</div>
+          <div class="obj obj-tote" aria-hidden="true"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Everyday · Canvas</div>
+          <h3>Movement Tote</h3>
+          <div class="price">£16</div>
+          <div class="swatches"><span class="sw cream"></span><span class="sw green"></span></div>
+          <div class="foot">
+            <button class="add" data-testid="add-tote">Add to bag</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod reveal" data-testid="prod-cap">
+        <div class="art-panel" style="background:linear-gradient(160deg,var(--green-poster),var(--green-deep))">
+          <div class="obj obj-cap" aria-hidden="true"></div>
+        </div>
+        <div class="body">
+          <div class="cat">Headwear · 6-panel</div>
+          <h3>Nile Cap</h3>
+          <div class="price">£22</div>
+          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span><span class="sw red"></span></div>
+          <div class="foot">
+            <button class="add" data-testid="add-cap">Add to bag</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod reveal" data-testid="prod-hoodie">
+        <div class="art-panel" style="background:linear-gradient(160deg,var(--cream),#e9d59e)">
+          <div class="badge soon">Coming soon</div>
+          <div class="obj" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:60px;color:rgba(5,59,34,.2);letter-spacing:-.02em;text-transform:uppercase">Hoodie</div>
+        </div>
+        <div class="body">
+          <div class="cat">Apparel · Heavyweight</div>
+          <h3>Movement Hoodie</h3>
+          <div class="price">£58</div>
+          <div class="swatches"><span class="sw green"></span><span class="sw ink"></span><span class="sw cream"></span></div>
+          <div class="foot">
+            <button class="add disabled" data-testid="add-hoodie">Notify me</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod reveal" data-testid="prod-vest">
+        <div class="art-panel" style="background:linear-gradient(160deg,#F4B7B3,var(--red))">
+          <div class="badge soon">Race drop</div>
+          <div class="obj" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:52px;color:rgba(255,241,201,.86);letter-spacing:-.02em;text-transform:uppercase">Race Vest</div>
+        </div>
+        <div class="body">
+          <div class="cat">Performance · Race</div>
+          <h3>Run For Sudan Vest</h3>
+          <div class="price">£42</div>
+          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span></div>
+          <div class="foot">
+            <button class="add disabled" data-testid="add-vest">Notify me</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod reveal" data-testid="prod-poster">
+        <div class="art-panel" style="background:url('/img/rfs2_left.jpg') center/cover no-repeat">
+          <div class="badge soon">Limited</div>
+        </div>
+        <div class="body">
+          <div class="cat">Art · A2 print</div>
+          <h3>Run For Sudan Poster</h3>
+          <div class="price">£28</div>
+          <div class="swatches"><span class="sw cream"></span><span class="sw green"></span></div>
+          <div class="foot">
+            <button class="add" data-testid="add-poster">Add to bag</button>
+            <button class="heart" aria-label="Save">♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-row light reveal" data-testid="store-cta">
+    <div>
+      <h3 style="color:var(--green-deep)">Wear the movement.</h3>
+      <p style="color:rgba(5,59,34,.7)">Follow the drops on Instagram — most pieces sell out inside a week.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill-dark" href="https://instagram.com/nile.active" data-testid="cta-instagram">Follow @nile.active</a>
+      <a class="btn line-dark" href="/impact.html" data-testid="cta-impact">Where it goes</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Chapters</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.86) 60%, rgba(246,232,189,.62) 100%),
+      radial-gradient(60% 60% at 82% 40%, rgba(31,140,85,0.24) 0%, rgba(246,232,189,0) 60%)}
+  .featured{display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:24px;border-radius:24px;overflow:hidden;background:var(--green-deep);color:var(--cream);border:1px solid rgba(5,59,34,.2);box-shadow:0 30px 80px rgba(5,59,34,.2)}
+  .featured .art-panel{min-height:360px;background:url("/img/rfs1_left.jpg") center/cover no-repeat;position:relative}
+  .featured .art-panel:after{content:"SOUTHAMPTON";position:absolute;left:24px;bottom:24px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:56px;letter-spacing:.02em;color:var(--cream);text-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .featured .body{padding:32px 34px;display:flex;flex-direction:column;justify-content:center}
+  .featured .kick{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800;margin-bottom:8px}
+  .featured h3{margin:0 0 12px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:56px;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+  .featured p{margin:0;font-size:15px;line-height:1.6;color:rgba(246,232,189,.82)}
+  .featured .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:22px}
+  .featured .stats div{padding:14px 16px;border-radius:14px;background:rgba(3,32,19,.4);border:1px solid rgba(246,232,189,.16)}
+  .featured .stats b{display:block;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;color:var(--cream)}
+  .featured .stats span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(246,232,189,.65)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .ch{padding:22px;border-radius:20px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);backdrop-filter:blur(6px);transition:transform .3s ease}
+  .ch:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(5,59,34,.14)}
+  .ch h4{margin:0 0 6px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:28px;letter-spacing:.02em;text-transform:uppercase;color:var(--green-deep)}
+  .ch .m{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(5,59,34,.6);font-weight:800}
+  .ch p{margin:12px 0 0;font-size:13px;color:rgba(5,59,34,.72);line-height:1.55}
+  .ch .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:rgba(5,59,34,.65)}
+  .ch.soon{background:rgba(255,241,201,.5);border-style:dashed}
+
+  .apply{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,var(--green-deep),var(--green));color:var(--cream);border:1px solid rgba(246,232,189,.2)}
+  .apply .side{padding:34px 36px}
+  .apply .side.brief h3{margin:0 0 10px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:44px;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+  .apply .side.brief p{margin:0 0 16px;font-size:15px;line-height:1.6;color:rgba(246,232,189,.82)}
+  .apply .side.brief ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:rgba(246,232,189,.86)}
+  .apply .side.brief li:before{content:"— ";color:var(--red);font-weight:800}
+  .apply .side.form{background:rgba(3,25,15,.4);border-left:1px solid rgba(246,232,189,.16);display:grid;gap:12px;align-content:start}
+  .apply label{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800;margin-bottom:6px}
+  .apply input, .apply select, .apply textarea{width:100%;background:rgba(3,32,19,.6);border:1px solid rgba(246,232,189,.22);border-radius:12px;color:var(--cream);padding:12px 14px;font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .apply input:focus, .apply textarea:focus, .apply select:focus{border-color:var(--cream)}
+  .apply textarea{min-height:96px;resize:vertical}
+  .apply .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .apply button{margin-top:6px;height:52px;border-radius:99px;background:var(--cream);color:var(--green-deep);border:none;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:14px;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+  .apply button:hover{transform:translateY(-2px)}
+  @media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.featured .art-panel{min-height:240px}.apply{grid-template-columns:1fr}.apply .side.form{border-left:none;border-top:1px solid rgba(246,232,189,.16)}}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}.apply .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="chapters" data-theme="light"></div>
+
+<main data-testid="chapters-page">
+  <section class="hero-wrap" data-testid="chapters-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> Bring The Movement To Your City</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="chapters-title">Chapters.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Chapters are local crews — universities, cities, workplaces — that host runs, hikes,
+      fundraisers and events under the Nile Active flag.
+    </p>
+  </section>
+
+  <section data-testid="featured-chapter">
+    <p class="sec-kick reveal">01 · The Founding Chapter</p>
+    <h2 class="sec-title reveal">Where it all began.</h2>
+    <div class="featured reveal">
+      <div class="art-panel" aria-hidden="true"></div>
+      <div class="body">
+        <div class="kick">Chapter · Active · Founded 2024</div>
+        <h3>Southampton</h3>
+        <p>
+          The original crew — a coalition of 30+ university societies, a marathon block of ~100 runners in green,
+          and the Sudanese tea + Ethiopian coffee finish-line stand. Weekly training on the Common, monthly hikes on the Downs.
+        </p>
+        <div class="stats">
+          <div><b>96</b><span>Active runners</span></div>
+          <div><b>31</b><span>Partner societies</span></div>
+          <div><b>4</b><span>Events / month</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="chapters-map">
+    <p class="sec-kick reveal">02 · The Growing Map</p>
+    <h2 class="sec-title reveal">Chapters in motion.</h2>
+    <div class="grid">
+      <a class="ch reveal" href="#" data-testid="ch-london">
+        <div class="m">Chapter · Launching</div>
+        <h4>London</h4>
+        <p>Regent's Park hub. Kickoff run 11 May — sunrise 5k + community coffee.</p>
+        <div class="foot"><span>Join waitlist</span><span>→</span></div>
+      </a>
+      <a class="ch reveal" href="#" data-testid="ch-birmingham">
+        <div class="m">Chapter · Interest</div>
+        <h4>Birmingham</h4>
+        <p>Ambassadors wanted. Cannon Hill Park training route drafted.</p>
+        <div class="foot"><span>Register interest</span><span>→</span></div>
+      </a>
+      <a class="ch reveal" href="#" data-testid="ch-warwick">
+        <div class="m">Chapter · Interest</div>
+        <h4>Warwick</h4>
+        <p>Student-led. Cross-campus society partnership under discussion.</p>
+        <div class="foot"><span>Register interest</span><span>→</span></div>
+      </a>
+      <a class="ch reveal" href="#" data-testid="ch-imperial">
+        <div class="m">Chapter · Interest</div>
+        <h4>Imperial</h4>
+        <p>Hyde Park route. Nile Fest tie-in for launch.</p>
+        <div class="foot"><span>Register interest</span><span>→</span></div>
+      </a>
+      <div class="ch soon reveal" data-testid="ch-manchester">
+        <div class="m">Chapter · Open</div>
+        <h4>Manchester</h4>
+        <p>Looking for a founding host. Every start needs one runner brave enough to send the group chat.</p>
+        <div class="foot"><span>Be the founder</span><span>→</span></div>
+      </div>
+      <div class="ch soon reveal" data-testid="ch-bristol">
+        <div class="m">Chapter · Open</div>
+        <h4>Bristol</h4>
+        <p>Open for hosts. Downs + suspension bridge = obvious hike.</p>
+        <div class="foot"><span>Be the founder</span><span>→</span></div>
+      </div>
+      <div class="ch soon reveal" data-testid="ch-nottingham">
+        <div class="m">Chapter · Open</div>
+        <h4>Nottingham</h4>
+        <p>Open for hosts.</p>
+        <div class="foot"><span>Be the founder</span><span>→</span></div>
+      </div>
+      <div class="ch soon reveal" data-testid="ch-yourcity">
+        <div class="m">Chapter · Your City</div>
+        <h4>Your City?</h4>
+        <p>If your city isn't here, that's the sign.</p>
+        <div class="foot"><span>Apply below</span><span>↓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="chapters-apply">
+    <p class="sec-kick reveal">03 · Start A Chapter</p>
+    <h2 class="sec-title reveal">Every chapter starts with one person.</h2>
+    <div class="apply reveal">
+      <div class="side brief">
+        <h3>What you get</h3>
+        <p>A brand, a starter kit, and a movement behind you. Chapters get the design system, training templates, event playbooks, and access to central fundraising infrastructure.</p>
+        <ul>
+          <li>Chapter brand kit &amp; merch templates</li>
+          <li>Insurance-covered event playbook</li>
+          <li>Central JustGiving handling (when live)</li>
+          <li>Chapter dashboard (Phase 2)</li>
+          <li>Ambassador onboarding calls</li>
+        </ul>
+      </div>
+      <form class="side form" data-testid="chapter-apply-form" onsubmit="event.preventDefault();this.querySelector('button').innerText='Application received';">
+        <div>
+          <label>Your name</label>
+          <input type="text" placeholder="Ahmed Yousif" data-testid="apply-name"/>
+        </div>
+        <div class="row">
+          <div>
+            <label>Email</label>
+            <input type="email" placeholder="you@city.ac.uk" data-testid="apply-email"/>
+          </div>
+          <div>
+            <label>City / Uni</label>
+            <input type="text" placeholder="Leeds" data-testid="apply-city"/>
+          </div>
+        </div>
+        <div>
+          <label>What's the first run?</label>
+          <textarea placeholder="A route, a park, a starting point — anything." data-testid="apply-idea"></textarea>
+        </div>
+        <button type="submit" data-testid="apply-submit">Send application</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

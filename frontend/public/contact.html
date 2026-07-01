@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.94) 100%),
+      radial-gradient(60% 60% at 90% 30%, rgba(31,140,85,0.22) 0%, rgba(246,232,189,0) 60%)}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:24px}
+  .depts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dept{padding:22px;border-radius:20px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);transition:transform .3s ease}
+  .dept:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(5,59,34,.1)}
+  .dept .k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800}
+  .dept h4{margin:6px 0 6px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep);line-height:1}
+  .dept a.m{display:block;margin-top:8px;font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;color:var(--red);border-bottom:2px solid var(--red);align-self:flex-start;width:fit-content;font-size:15px}
+  .dept p{margin:6px 0 0;font-size:13px;color:rgba(5,59,34,.7);line-height:1.55}
+
+  .form-card{padding:32px 34px;border-radius:24px;background:linear-gradient(160deg,var(--green-deep),var(--green));color:var(--cream);border:1px solid rgba(246,232,189,.2);display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(5,59,34,.22)}
+  .form-card h3{margin:0;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;letter-spacing:-.01em;text-transform:uppercase}
+  .form-card p{margin:0;font-size:14px;color:rgba(246,232,189,.82);line-height:1.55}
+  .form-card label{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800;margin-bottom:6px}
+  .form-card input, .form-card select, .form-card textarea{width:100%;background:rgba(3,32,19,.6);border:1px solid rgba(246,232,189,.22);border-radius:12px;color:var(--cream);padding:12px 14px;font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .form-card input:focus,.form-card textarea:focus,.form-card select:focus{border-color:var(--cream)}
+  .form-card textarea{min-height:120px;resize:vertical}
+  .form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-card button{margin-top:6px;height:52px;border-radius:99px;background:var(--cream);color:var(--green-deep);border:none;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:14px;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+  .form-card button:hover{transform:translateY(-2px)}
+
+  .hq{margin-top:20px;padding:24px;border-radius:20px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+  .hq .info h4{margin:0 0 6px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;text-transform:uppercase;letter-spacing:-.01em;color:var(--green-deep)}
+  .hq .info p{margin:0 0 6px;font-size:14px;color:rgba(5,59,34,.72);line-height:1.55}
+  .hq .info small{font-size:11px;letter-spacing:.32em;color:rgba(5,59,34,.55);font-weight:800;text-transform:uppercase}
+  .hq .map{height:180px;border-radius:14px;background:
+    linear-gradient(160deg,rgba(31,140,85,.28),rgba(5,59,34,.14)),
+    repeating-linear-gradient(45deg,rgba(5,59,34,.06) 0 20px,rgba(5,59,34,.02) 20px 40px);
+    border:1px solid rgba(5,59,34,.16);display:flex;align-items:center;justify-content:center;color:var(--green-deep);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.16em;text-transform:uppercase;font-size:14px;position:relative}
+  .hq .map:before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;background:var(--red);border-radius:99px;box-shadow:0 0 0 6px rgba(217,52,43,.22), 0 0 0 12px rgba(217,52,43,.12);transform:translate(-50%,-50%)}
+  @media(max-width:1080px){.split{grid-template-columns:1fr}.hq{grid-template-columns:1fr}.depts{grid-template-columns:1fr 1fr}}
+  @media(max-width:720px){.depts{grid-template-columns:1fr}.form-card .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="" data-theme="light"></div>
+
+<main data-testid="contact-page">
+  <section class="hero-wrap" data-testid="contact-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> Say Hello</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="contact-title">Contact.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Press, partnerships, chapters, volunteers, sponsorship or just a hello — pick the door, walk through.
+    </p>
+  </section>
+
+  <section data-testid="contact-body">
+    <div class="split">
+      <div>
+        <p class="sec-kick reveal">Departments</p>
+        <h2 class="sec-title reveal" style="margin-bottom:14px">Pick the right door.</h2>
+        <div class="depts">
+          <div class="dept reveal" data-testid="dept-general">
+            <div class="k">General</div>
+            <h4>Say hi</h4>
+            <p>For anything that doesn't fit a specific category — we read everything.</p>
+            <a class="m" href="mailto:active@thenilefest.com">active@thenilefest.com</a>
+          </div>
+          <div class="dept reveal" data-testid="dept-chapters">
+            <div class="k">Chapters</div>
+            <h4>Start / host a chapter</h4>
+            <p>City, uni, or workplace chapter enquiries. We reply within 3 working days.</p>
+            <a class="m" href="mailto:chapters@thenilefest.com">chapters@thenilefest.com</a>
+          </div>
+          <div class="dept reveal" data-testid="dept-press">
+            <div class="k">Press</div>
+            <h4>Interviews &amp; features</h4>
+            <p>Grab the press kit or request an interview with a founder or ambassador.</p>
+            <a class="m" href="/press.html">Open press kit →</a>
+          </div>
+          <div class="dept reveal" data-testid="dept-sponsorship">
+            <div class="k">Sponsorship</div>
+            <h4>Partners &amp; sponsors</h4>
+            <p>Brand partnerships, campaign sponsorship, event backing.</p>
+            <a class="m" href="mailto:partners@thenilefest.com">partners@thenilefest.com</a>
+          </div>
+        </div>
+
+        <div class="hq reveal" data-testid="hq-card">
+          <div class="info">
+            <small>HQ · CIC Registered</small>
+            <h4>Southampton, UK</h4>
+            <p>Base camp for the founding chapter, and where every campaign starts. Coffee, tea, and start lines welcome.</p>
+            <p style="opacity:.7">— Address on request, for press &amp; partners.</p>
+          </div>
+          <div class="map" aria-hidden="true">Southampton</div>
+        </div>
+      </div>
+
+      <form class="form-card reveal" data-testid="contact-form" onsubmit="event.preventDefault();this.querySelector('button').innerText='Message sent';">
+        <h3>Drop us a line.</h3>
+        <p>One form, straight to the founder inbox. Everything else on this page routes to the right dept — this one's the catch-all.</p>
+        <div class="row">
+          <div><label>Your name</label><input type="text" placeholder="Ahmed Yousif" data-testid="contact-name"/></div>
+          <div><label>Email</label><input type="email" placeholder="you@email.com" data-testid="contact-email"/></div>
+        </div>
+        <div>
+          <label>Topic</label>
+          <select data-testid="contact-topic">
+            <option>General enquiry</option>
+            <option>Chapters</option>
+            <option>Press &amp; media</option>
+            <option>Partnerships / sponsorship</option>
+            <option>Volunteering</option>
+            <option>Fundraising / donations</option>
+          </select>
+        </div>
+        <div>
+          <label>Your message</label>
+          <textarea placeholder="Tell us what you're thinking..." data-testid="contact-message"></textarea>
+        </div>
+        <button type="submit" data-testid="contact-submit">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="cta-row reveal" data-testid="contact-cta">
+    <div>
+      <h3 style="color:var(--cream)">Or just come to a run.</h3>
+      <p style="color:rgba(246,232,189,.78)">The fastest way to meet the movement is on a start line.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill" href="/schedule.html" data-testid="cta-schedule">See Schedule</a>
+      <a class="btn line" href="/join.html" data-testid="cta-join">Join</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Press Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.94) 100%),
+      radial-gradient(60% 60% at 88% 30%, rgba(217,52,43,0.16) 0%, rgba(246,232,189,0) 60%)}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+  .kit{padding:22px;border-radius:20px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);display:flex;flex-direction:column;transition:transform .3s ease}
+  .kit:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(5,59,34,.14)}
+  .kit .k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800}
+  .kit h3{margin:6px 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep);line-height:1}
+  .kit p{margin:0 0 16px;font-size:14px;line-height:1.55;color:rgba(5,59,34,.72)}
+  .kit .dl{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:99px;background:var(--green-deep);color:var(--cream);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:13px;text-transform:uppercase;transition:background .2s}
+  .kit .dl:hover{background:var(--green)}
+  .kit .dl.line{background:transparent;color:var(--green-deep);border:1.5px solid var(--green-deep)}
+
+  .factsheet{margin-top:22px;padding:32px 36px;border-radius:24px;background:linear-gradient(160deg,var(--green-deep),var(--green));color:var(--cream);border:1px solid rgba(246,232,189,.2)}
+  .factsheet h3{margin:0 0 14px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;text-transform:uppercase;letter-spacing:-.01em}
+  .factsheet .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+  .factsheet .fact{padding:14px 16px;border-radius:14px;background:rgba(3,32,19,.4);border:1px solid rgba(246,232,189,.16)}
+  .factsheet .fact .n{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;line-height:1;letter-spacing:.01em;color:var(--cream)}
+  .factsheet .fact .l{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,232,189,.65);margin-top:6px}
+  .quotes{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .quote{padding:22px;border-radius:20px;background:rgba(255,241,201,.86);border:1px solid rgba(5,59,34,.16);position:relative}
+  .quote p{margin:0;font-size:17px;line-height:1.5;color:var(--green-deep)}
+  .quote .who{margin-top:10px;font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;color:var(--green-deep);font-size:15px}
+  @media(max-width:1080px){.cards{grid-template-columns:1fr 1fr}.factsheet .g{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}.factsheet{padding:24px}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="media" data-theme="light"></div>
+
+<main data-testid="press-page">
+  <section class="hero-wrap" data-testid="press-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> For Journalists &amp; Editors</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="press-title">Press Kit.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Logos, wordmarks, hero photography, founder quotes and a one-pager. Everything you need to run a story.
+    </p>
+  </section>
+
+  <section data-testid="press-cards">
+    <p class="sec-kick reveal">01 · Downloads</p>
+    <h2 class="sec-title reveal">Grab what you need.</h2>
+    <div class="cards">
+      <div class="kit reveal" data-testid="kit-logo">
+        <div class="k">Logo Pack</div>
+        <h3>Logos &amp; wordmarks</h3>
+        <p>Full-colour, mono, cream-on-green, PNG + SVG. Includes clear-space guidelines.</p>
+        <a class="dl" href="#" data-testid="dl-logo">Download · .zip</a>
+      </div>
+      <div class="kit reveal" data-testid="kit-photos">
+        <div class="k">Photography</div>
+        <h3>Hero photography</h3>
+        <p>Marathon-day imagery, chapter events, community portraits. All rights-cleared for editorial use.</p>
+        <a class="dl" href="#" data-testid="dl-photos">Download · 42 photos</a>
+      </div>
+      <div class="kit reveal" data-testid="kit-onepager">
+        <div class="k">One-Pager</div>
+        <h3>Movement one-pager</h3>
+        <p>The short brief — who we are, what we do, how funds flow, key numbers.</p>
+        <a class="dl line" href="#" data-testid="dl-onepager">Download · PDF</a>
+      </div>
+      <div class="kit reveal" data-testid="kit-brand">
+        <div class="k">Brand Guidelines</div>
+        <h3>Brand system</h3>
+        <p>Colours, type, layout system, do's &amp; don'ts. Living document.</p>
+        <a class="dl line" href="#" data-testid="dl-brand">Download · PDF</a>
+      </div>
+      <div class="kit reveal" data-testid="kit-quotes">
+        <div class="k">Quote Bank</div>
+        <h3>Founder &amp; ambassador quotes</h3>
+        <p>Approved quotes from founders and named athletes. Contact us for custom.</p>
+        <a class="dl line" href="#" data-testid="dl-quotes">Download · .docx</a>
+      </div>
+      <div class="kit reveal" data-testid="kit-interview">
+        <div class="k">Interview Request</div>
+        <h3>Book a founder</h3>
+        <p>Interview request form — remote, in-person or comment for print.</p>
+        <a class="dl" href="/contact.html" data-testid="dl-interview">Request →</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="press-factsheet">
+    <p class="sec-kick reveal">02 · Fact Sheet</p>
+    <h2 class="sec-title reveal">The numbers, plain.</h2>
+    <div class="factsheet reveal">
+      <h3>Nile Active · At a glance</h3>
+      <div class="g">
+        <div class="fact"><div class="n">2024</div><div class="l">Founded</div></div>
+        <div class="fact"><div class="n">CIC</div><div class="l">Structure</div></div>
+        <div class="fact"><div class="n">96</div><div class="l">Runners · Placeholder</div></div>
+        <div class="fact"><div class="n">£9.8k</div><div class="l">Raised · Placeholder</div></div>
+        <div class="fact"><div class="n">31</div><div class="l">Partner societies</div></div>
+        <div class="fact"><div class="n">2</div><div class="l">Delivery partners</div></div>
+        <div class="fact"><div class="n">6</div><div class="l">Press outlets</div></div>
+        <div class="fact"><div class="n">1</div><div class="l">Founding chapter</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="press-quotes">
+    <p class="sec-kick reveal">03 · Approved Quotes</p>
+    <h2 class="sec-title reveal">Ready to run.</h2>
+    <div class="quotes">
+      <div class="quote reveal">
+        <p>“Nile Active turned a start line into a whole city moving for Sudan.” — <span style="color:var(--red)">Sadam Koumi, Sudanese Olympian</span></p>
+        <div class="who">Placeholder · to be confirmed</div>
+      </div>
+      <div class="quote reveal">
+        <p>“Sport can carry real humanitarian weight — this proves it.” — <span style="color:var(--red)">Mahamed Mahamed, British Marathoner</span></p>
+        <div class="who">Placeholder · to be confirmed</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-row light reveal" data-testid="press-cta">
+    <div>
+      <h3 style="color:var(--green-deep)">Something specific?</h3>
+      <p style="color:rgba(5,59,34,.7)">Direct line to the press desk — usually a same-day reply.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill-dark" href="/contact.html" data-testid="cta-press-contact">Press desk</a>
+      <a class="btn line-dark" href="/media.html" data-testid="cta-media">Media page</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

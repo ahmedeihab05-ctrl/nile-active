@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Join</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--green-deep);color:var(--cream)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(100deg, rgba(3,25,15,0.94) 0%, rgba(3,32,19,0.8) 40%, rgba(5,59,34,0.4) 70%, rgba(5,59,34,0.1) 100%),
+      url("/img/rfs1_right.jpg");
+    background-repeat:no-repeat;background-size:cover, cover;background-position:center, 92% center}
+  .prompt{margin-top:14px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.01em;text-transform:uppercase;color:var(--cream);opacity:.9}
+  .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .path{padding:26px;border-radius:22px;background:rgba(3,32,19,.44);border:1px solid rgba(246,232,189,.22);backdrop-filter:blur(16px);cursor:pointer;transition:transform .3s ease, background .3s ease, border-color .3s ease;position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  .path:hover{transform:translateY(-4px);background:rgba(3,32,19,.58);border-color:rgba(246,232,189,.4)}
+  .path.active{background:var(--cream);color:var(--green-deep);border-color:var(--cream)}
+  .path .no{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:14px;letter-spacing:.4em;color:var(--red)}
+  .path.active .no{color:var(--red)}
+  .path h3{margin:8px 0 10px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:36px;letter-spacing:.01em;line-height:1;text-transform:uppercase;color:var(--cream)}
+  .path.active h3{color:var(--green-deep)}
+  .path p{margin:0;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)}
+  .path.active p{color:rgba(5,59,34,.72)}
+  .path .arrow{position:absolute;right:22px;bottom:22px;width:38px;height:38px;border-radius:99px;border:1px solid rgba(246,232,189,.4);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s}
+  .path.active .arrow{border-color:var(--green-deep);color:var(--green-deep);background:rgba(5,59,34,.06)}
+
+  .form-wrap{margin-top:22px;padding:32px 36px;border-radius:24px;background:linear-gradient(160deg,rgba(6,54,32,.66),rgba(5,59,34,.38));border:1px solid rgba(246,232,189,.2);backdrop-filter:blur(18px);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .form-wrap .col-l h3{margin:0 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;letter-spacing:-.01em;text-transform:uppercase;color:var(--cream)}
+  .form-wrap .col-l p{margin:0 0 14px;font-size:14px;color:rgba(246,232,189,.82);line-height:1.6}
+  .form-wrap .col-l .arabic{color:rgba(246,232,189,.82)}
+  .form-wrap form{display:grid;gap:12px;align-content:start}
+  .form-wrap label{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800;margin-bottom:6px}
+  .form-wrap input, .form-wrap select, .form-wrap textarea{width:100%;background:rgba(3,32,19,.6);border:1px solid rgba(246,232,189,.22);border-radius:12px;color:var(--cream);padding:12px 14px;font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .form-wrap input:focus, .form-wrap textarea:focus, .form-wrap select:focus{border-color:var(--cream)}
+  .form-wrap .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-wrap button{margin-top:8px;height:52px;border-radius:99px;background:var(--cream);color:var(--green-deep);border:none;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:14px;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+  .form-wrap button:hover{transform:translateY(-2px)}
+
+  @media(max-width:1080px){.paths{grid-template-columns:1fr 1fr}.form-wrap{grid-template-columns:1fr}}
+  @media(max-width:720px){.paths{grid-template-columns:1fr}.form-wrap{padding:24px}.form-wrap .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain on-dark"></div>
+
+<div data-shell="topbar" data-page="" data-theme="dark"></div>
+
+<main data-testid="join-page">
+  <section class="hero-wrap dark" data-testid="join-hero">
+    <p class="eyebrow reveal" style="color:rgba(246,232,189,.7)"><span class="dot"></span> Onboarding</p>
+    <h1 class="h1 reveal" style="color:var(--cream);text-shadow:0 20px 60px rgba(0,0,0,.35)" data-testid="join-title">Join.</h1>
+    <p class="prompt reveal">How do you want to move with Nile Active?</p>
+    <p class="arabic reveal" style="color:rgba(246,232,189,.86)">الحركة بركة</p>
+  </section>
+
+  <section data-testid="join-paths">
+    <p class="sec-kick reveal" style="color:rgba(246,232,189,.6)">Choose your path</p>
+    <h2 class="sec-title reveal" style="color:var(--cream)">Six ways in. All roads lead to the same start line.</h2>
+    <div class="paths" data-testid="path-cards">
+      <div class="path active reveal" data-path="runs" data-testid="path-runs">
+        <div>
+          <div class="no">01</div>
+          <h3>Join Local Runs</h3>
+          <p>Weekly training sessions and social 5ks. All paces, all levels.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="path reveal" data-path="events" data-testid="path-events">
+        <div>
+          <div class="no">02</div>
+          <h3>Join Events</h3>
+          <p>Marathon cohorts, hikes, festivals, chapter kickoffs.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="path reveal" data-path="fundraise" data-testid="path-fundraise">
+        <div>
+          <div class="no">03</div>
+          <h3>Start Fundraising</h3>
+          <p>Personal or team page. Sponsor-a-kilometre supported.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="path reveal" data-path="chapter" data-testid="path-chapter">
+        <div>
+          <div class="no">04</div>
+          <h3>Start A Chapter</h3>
+          <p>Bring the movement to your city, uni or workplace.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="path reveal" data-path="ambassador" data-testid="path-ambassador">
+        <div>
+          <div class="no">05</div>
+          <h3>Become Ambassador</h3>
+          <p>Athletes, creators and community leaders — carry the flag.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="path reveal" data-path="volunteer" data-testid="path-volunteer">
+        <div>
+          <div class="no">06</div>
+          <h3>Volunteer</h3>
+          <p>Event day crew, cheer squad, photography, logistics.</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+
+    <div class="form-wrap reveal" data-testid="join-form-wrap">
+      <div class="col-l">
+        <h3 id="form-title">You chose: Join Local Runs.</h3>
+        <p id="form-desc">Drop your details — we'll add you to the pace-team WhatsApp and the weekly session list. Nothing spammy, just start lines.</p>
+        <p class="arabic">الحركة بركة</p>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('button').innerText='Welcome to the movement';">
+        <div>
+          <label>Your name</label>
+          <input type="text" placeholder="Ahmed Yousif" data-testid="join-name"/>
+        </div>
+        <div class="row">
+          <div><label>Email</label><input type="email" placeholder="you@email.com" data-testid="join-email"/></div>
+          <div><label>City</label><input type="text" placeholder="Southampton" data-testid="join-city"/></div>
+        </div>
+        <div>
+          <label>Anything we should know?</label>
+          <textarea placeholder="Optional — pace, injuries, availability, ideas..." data-testid="join-note"></textarea>
+        </div>
+        <button type="submit" data-testid="join-submit">Send it in</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="cta-row reveal" data-testid="join-cta">
+    <div>
+      <h3 style="color:var(--cream)">Prefer to just come along?</h3>
+      <p style="color:rgba(246,232,189,.78)">Check the schedule — every session is open, free, and welcoming.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill" href="/schedule.html" data-testid="cta-schedule">See Schedule</a>
+      <a class="btn line" href="/about.html" data-testid="cta-about">About the movement</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="dark"></div>
+<script src="/assets/nile-shell.js"></script>
+<script>
+  const titles = {
+    runs:{t:"You chose: Join Local Runs.", d:"Drop your details — we'll add you to the pace-team WhatsApp and the weekly session list. Nothing spammy, just start lines."},
+    events:{t:"You chose: Join Events.", d:"Get first-line access to the next campaign cohort, marathon bib drops and chapter kickoffs."},
+    fundraise:{t:"You chose: Start Fundraising.", d:"We'll wire you up with a page (JustGiving when live) and share the pack — copy, images, sponsor-a-km links."},
+    chapter:{t:"You chose: Start A Chapter.", d:"Founders call, brand kit, event playbook. Tell us your city and your first idea."},
+    ambassador:{t:"You chose: Become Ambassador.", d:"Athletes, creators, community leaders — tell us about you and the crowd around you."},
+    volunteer:{t:"You chose: Volunteer.", d:"Event-day crew, cheer squad, photography, logistics — we always need hands."}
+  };
+  document.querySelectorAll('.path').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.path').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    const cfg = titles[p.dataset.path];
+    if(cfg){
+      document.getElementById('form-title').innerText = cfg.t;
+      document.getElementById('form-desc').innerText  = cfg.d;
+    }
+  }));
+</script>
+</body>
+</html>

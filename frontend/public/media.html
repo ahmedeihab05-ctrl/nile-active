@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.88) 100%),
+      radial-gradient(50% 60% at 88% 30%, rgba(31,140,85,0.28) 0%, rgba(246,232,189,0) 60%)}
+  .press-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .press-strip span{padding:12px 20px;border-radius:99px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.18);font-family:Anton,Impact,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(--green-deep)}
+  .feature{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:24px}
+  .video{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--green-deep),var(--green));min-height:420px;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(5,59,34,.2)}
+  .video:before{content:"";position:absolute;inset:0;background:url("/img/rfs1_right.jpg") center/cover no-repeat;opacity:.38;mix-blend-mode:screen}
+  .play{width:88px;height:88px;border-radius:99px;background:rgba(246,232,189,.94);color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:24px;letter-spacing:.12em;cursor:pointer;z-index:2;box-shadow:0 20px 60px rgba(0,0,0,.4);transition:transform .3s ease}
+  .play:hover{transform:scale(1.06)}
+  .video .cap{position:absolute;left:22px;bottom:22px;z-index:2;color:var(--cream);text-shadow:0 4px 16px rgba(0,0,0,.5)}
+  .video .cap .k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.7);font-weight:800}
+  .video .cap h3{margin:6px 0 0;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:32px;letter-spacing:-.01em;text-transform:uppercase}
+  .side{display:grid;gap:12px;grid-template-rows:1fr 1fr}
+  .side .card{border-radius:22px;padding:22px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);display:flex;flex-direction:column;justify-content:space-between}
+  .side .card .k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800}
+  .side .card h4{margin:8px 0 6px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:24px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep)}
+  .side .card p{margin:0;font-size:14px;line-height:1.55;color:rgba(5,59,34,.72)}
+  .side .card.dark{background:var(--green-deep);color:var(--cream);border-color:rgba(5,59,34,.24)}
+  .side .card.dark .k{color:rgba(246,232,189,.65)}
+  .side .card.dark h4{color:var(--cream)}
+  .side .card.dark p{color:rgba(246,232,189,.8)}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .quote{padding:26px;border-radius:22px;background:rgba(255,241,201,.86);border:1px solid rgba(5,59,34,.16);position:relative}
+  .quote:before{content:"“";position:absolute;top:-8px;left:22px;font-family:Georgia,serif;font-size:96px;color:var(--red);line-height:1}
+  .quote p{margin:0;font-size:18px;line-height:1.5;color:var(--green-deep);padding-top:14px}
+  .quote .who{margin-top:14px;font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;color:var(--green-deep)}
+  .quote .who small{display:block;font-family:Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.28em;color:rgba(5,59,34,.55);text-transform:uppercase;margin-top:4px}
+  .gallery{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:8px}
+  .gtile{border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--green-deep),var(--green));display:flex;align-items:flex-end;padding:14px;color:rgba(246,232,189,.75);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+  .gtile:nth-child(1){background:url("/img/rfs1_left.jpg") center/cover no-repeat;grid-row:span 2}
+  .gtile:nth-child(3){background:url("/img/rfs2_left.jpg") center/cover no-repeat}
+  .gtile:nth-child(4){background:url("/img/rfs2_right.jpg") center/cover no-repeat;grid-column:span 2}
+  .gtile:nth-child(6){background:url("/img/rfs1_right.jpg") center/cover no-repeat}
+  .gtile span{background:rgba(3,25,15,.7);color:var(--cream);padding:6px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+  @media(max-width:1080px){.feature,.quotes,.gallery{grid-template-columns:1fr 1fr}.feature .side{grid-template-rows:auto auto;grid-template-columns:1fr 1fr;grid-column:span 2}}
+  @media(max-width:720px){.feature,.quotes,.gallery{grid-template-columns:1fr}.feature .side{grid-column:span 1;grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="media" data-theme="light"></div>
+
+<main data-testid="media-page">
+  <section class="hero-wrap" data-testid="media-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> Coverage · Voices · Reels</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="media-title">Media.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      The story so far — press coverage, interviews, community voices, and photography from the movement.
+    </p>
+  </section>
+
+  <section data-testid="press-strip-wrap">
+    <p class="sec-kick reveal">01 · As Featured In</p>
+    <h2 class="sec-title reveal">The story travelled.</h2>
+    <div class="press-strip reveal" data-testid="press-strip">
+      <span>BBC Radio</span>
+      <span>Daily Echo</span>
+      <span>In Common</span>
+      <span>MSN</span>
+      <span>Yahoo News</span>
+      <span>ABP Southampton Marathon</span>
+    </div>
+  </section>
+
+  <section data-testid="featured-media">
+    <p class="sec-kick reveal">02 · Featured Interview</p>
+    <h2 class="sec-title reveal">On the record.</h2>
+    <div class="feature reveal">
+      <div class="video" data-testid="video-embed">
+        <div class="play" data-testid="play-btn">▶ WATCH</div>
+        <div class="cap"><div class="k">BBC Radio · Interview</div><h3>Why we run for Sudan</h3></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <div class="k">Daily Echo · Feature</div>
+          <h4>How Southampton students moved £10k for Sudan</h4>
+          <p>Front-page community story on the marathon block, the tea stand, and the coalition of societies behind it.</p>
+        </div>
+        <div class="card dark">
+          <div class="k">In Common · Podcast</div>
+          <h4>Movement is blessing.</h4>
+          <p>Founder conversation on turning endurance sport into humanitarian impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="voices">
+    <p class="sec-kick reveal">03 · Voices Behind The Movement</p>
+    <h2 class="sec-title reveal">In their words.</h2>
+    <div class="quotes">
+      <div class="quote reveal">
+        <p>Nile Active turned one start line into a whole city moving for Sudan.</p>
+        <div class="who">Sadam Koumi<small>Sudanese Olympian · 400m</small></div>
+      </div>
+      <div class="quote reveal">
+        <p>Sport can carry real humanitarian weight — this proves it.</p>
+        <div class="who">Mahamed Mahamed<small>British Marathoner</small></div>
+      </div>
+      <div class="quote reveal">
+        <p>The biggest cross-society coalition Southampton's seen this year.</p>
+        <div class="who">SUSU Coalition Lead<small>University of Southampton</small></div>
+      </div>
+      <div class="quote reveal">
+        <p>You could feel the block coming from a kilometre out.</p>
+        <div class="who">Race Marshal<small>ABP Southampton Marathon</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="gallery">
+    <p class="sec-kick reveal">04 · The Reel</p>
+    <h2 class="sec-title reveal">Photography from the movement.</h2>
+    <div class="gallery">
+      <div class="gtile reveal"><span>Start line</span></div>
+      <div class="gtile reveal"><span>Warm-up</span></div>
+      <div class="gtile reveal"><span>Km 8</span></div>
+      <div class="gtile reveal"><span>Km 12</span></div>
+      <div class="gtile reveal"><span>Finish tent</span></div>
+      <div class="gtile reveal"><span>Tea stand</span></div>
+      <div class="gtile reveal"><span>Team photo</span></div>
+      <div class="gtile reveal"><span>Sunset</span></div>
+    </div>
+  </section>
+
+  <div class="cta-row light reveal" data-testid="media-cta">
+    <div>
+      <h3 style="color:var(--green-deep)">Press &amp; partnerships.</h3>
+      <p style="color:rgba(5,59,34,.7)">Need a founder quote, hi-res assets, or an interview? Grab the press kit or drop us a line.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill-dark" href="/press.html" data-testid="cta-presskit">Press Kit</a>
+      <a class="btn line-dark" href="/contact.html" data-testid="cta-contact">Contact</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

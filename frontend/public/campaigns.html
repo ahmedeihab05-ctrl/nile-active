@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Campaigns</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(100deg, rgba(246,232,189,0.98) 0%, rgba(246,232,189,0.9) 40%, rgba(246,232,189,0.5) 65%, rgba(246,232,189,0.16) 100%),
+      url("/img/rfs2_right.jpg");
+    background-repeat:no-repeat;background-size:cover, cover;background-position:center, 92% center}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+  .camp{border-radius:22px;overflow:hidden;background:var(--green-deep);color:var(--cream);border:1px solid rgba(5,59,34,.18);box-shadow:0 20px 60px rgba(5,59,34,.14);transition:transform .3s ease, box-shadow .3s ease;position:relative}
+  .camp:hover{transform:translateY(-4px);box-shadow:0 30px 80px rgba(5,59,34,.22)}
+  .camp .art-panel{aspect-ratio:16/10;background-size:cover;background-position:center}
+  .camp .body{padding:22px 22px 24px}
+  .camp .kick{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800;margin-bottom:8px}
+  .camp h3{margin:0 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
+  .camp p{margin:0;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)}
+  .camp .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,232,189,.7)}
+  .camp .foot .arrow{width:36px;height:36px;border-radius:99px;border:1px solid rgba(246,232,189,.4);display:inline-flex;align-items:center;justify-content:center}
+  .camp.soon{background:rgba(255,241,201,.85);color:var(--green-deep);border:1px solid rgba(5,59,34,.18)}
+  .camp.soon .kick{color:rgba(5,59,34,.55)}
+  .camp.soon p{color:rgba(5,59,34,.72)}
+  .camp.soon .foot{color:rgba(5,59,34,.6)}
+  .camp.soon .foot .arrow{border-color:rgba(5,59,34,.3)}
+  .featured{grid-column:span 3;display:grid;grid-template-columns:1.1fr .9fr;gap:0}
+  .featured .art-panel{aspect-ratio:auto;height:100%;min-height:360px;background-image:url("/img/rfs1_left.jpg")}
+  .featured .body{padding:32px 34px;display:flex;flex-direction:column;justify-content:center}
+  .featured h3{font-size:clamp(48px,5vw,72px)}
+  .featured p{font-size:15px}
+  @media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2;grid-template-columns:1fr}.featured .art-panel{min-height:220px}}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}.featured{grid-column:span 1}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="campaigns" data-theme="light"></div>
+
+<main data-testid="campaigns-page">
+  <section class="hero-wrap" data-testid="campaigns-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> The Movement's Campaigns</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="campaigns-title">Campaigns.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Every campaign is a start line. Endurance, adventure and community pointed at one humanitarian goal.
+      Some are live now — some are next up.
+    </p>
+  </section>
+
+  <section data-testid="campaigns-grid">
+    <div class="grid">
+      <a href="/run-for-sudan.html" class="camp reveal featured" data-testid="camp-rfs">
+        <div class="art-panel"></div>
+        <div class="body">
+          <div class="kick">Founding Campaign · Active</div>
+          <h3>Run For Sudan</h3>
+          <p>A city, a start line, and 100 runners in green. The campaign that started Nile Active — now returning for its next cohort with a bigger route, bigger crowd, bigger target.</p>
+          <div class="foot"><span>Read the story →</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+
+      <div class="camp reveal" data-testid="camp-hike" style="background-image:linear-gradient(160deg,var(--green-deep),var(--green))">
+        <div class="art-panel" style="background:linear-gradient(160deg,#0E6A3E,#053B22);display:flex;align-items:center;justify-content:center;color:rgba(246,232,189,.6);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.24em;font-size:14px;text-transform:uppercase">Hike For Sudan · Artwork Soon</div>
+        <div class="body">
+          <div class="kick">Adventure · Q2</div>
+          <h3>Hike For Sudan</h3>
+          <p>A multi-day team hike in the South Downs. Every summit sponsored, every mile logged.</p>
+          <div class="foot"><span>Coming soon</span><span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="camp reveal" data-testid="camp-cycle">
+        <div class="art-panel" style="background:linear-gradient(160deg,#075F36,#02170D);display:flex;align-items:center;justify-content:center;color:rgba(246,232,189,.6);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.24em;font-size:14px;text-transform:uppercase">Cycle For Sudan · Artwork Soon</div>
+        <div class="body">
+          <div class="kick">Endurance · Q3</div>
+          <h3>Cycle For Sudan</h3>
+          <p>London → South Coast in one weekend. Every rider sponsored by the km.</p>
+          <div class="foot"><span>Coming soon</span><span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="camp soon reveal" data-testid="camp-relay">
+        <div class="art-panel" style="background:linear-gradient(160deg,#F6E8BD,#FFF1C9);display:flex;align-items:center;justify-content:center;color:rgba(5,59,34,.55);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.24em;font-size:14px;text-transform:uppercase">Relay · Artwork Soon</div>
+        <div class="body">
+          <div class="kick">Community · Q4</div>
+          <h3>City Relay</h3>
+          <p>Chapters run a baton across UK cities. Non-stop, live-tracked, live-fundraised.</p>
+          <div class="foot"><span>Planning</span><span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="camp soon reveal" data-testid="camp-sponsor-km">
+        <div class="art-panel" style="background:linear-gradient(160deg,#F6E8BD,#F4B7B3);display:flex;align-items:center;justify-content:center;color:rgba(5,59,34,.55);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.24em;font-size:14px;text-transform:uppercase">Sponsor-A-Km · Widget</div>
+        <div class="body">
+          <div class="kick">Always-On · Placeholder</div>
+          <h3>Sponsor-A-Kilometre</h3>
+          <p>Pick a runner, pick a km count, back their distance. Live counter when Strava lands.</p>
+          <div class="foot"><span>Coming soon</span><span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="camp soon reveal" data-testid="camp-suggest">
+        <div class="art-panel" style="background:repeating-linear-gradient(45deg,rgba(5,59,34,.08) 0 20px,rgba(5,59,34,.02) 20px 40px);display:flex;align-items:center;justify-content:center;color:rgba(5,59,34,.55);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.24em;font-size:14px;text-transform:uppercase">Your Idea Here</div>
+        <div class="body">
+          <div class="kick">Open Brief</div>
+          <h3>Pitch a campaign</h3>
+          <p>Chapters and ambassadors can propose new endurance campaigns. Bring the idea, we'll bring the platform.</p>
+          <div class="foot"><span>Submit an idea</span><span class="arrow">→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-row light reveal" data-testid="campaigns-cta">
+    <div>
+      <h3 style="color:var(--green-deep)">Every campaign needs a crew.</h3>
+      <p style="color:rgba(5,59,34,.7)">Join the movement to be first in line for the next cohort — training plans, bib drops, chapter meet-ups.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill-dark" href="/join.html" data-testid="cta-join">Join The Movement</a>
+      <a class="btn line-dark" href="/schedule.html" data-testid="cta-schedule">See Schedule</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+</body>
+</html>

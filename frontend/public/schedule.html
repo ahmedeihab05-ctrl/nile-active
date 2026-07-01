@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--cream);color:var(--green-deep)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(100deg, rgba(246,232,189,0.98) 0%, rgba(246,232,189,0.94) 42%, rgba(246,232,189,0.62) 62%, rgba(246,232,189,0.22) 100%),
+      url("/img/runseq.jpg");
+    background-repeat:no-repeat;background-size:cover, contain;background-position:center, 96% 60%}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{padding:10px 16px;border-radius:99px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.18);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--green-deep);cursor:pointer;transition:transform .2s ease, background .2s ease}
+  .chip:hover{transform:translateY(-1px)}
+  .chip.active{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep)}
+  .events{margin-top:24px;display:grid;gap:10px}
+  .evt{display:grid;grid-template-columns:120px 1fr auto auto;gap:20px;align-items:center;padding:20px 24px;border-radius:18px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.16);backdrop-filter:blur(6px);transition:transform .25s ease, box-shadow .25s ease}
+  .evt:hover{transform:translateX(4px);box-shadow:0 16px 40px rgba(5,59,34,.12)}
+  .evt .date{font-family:Anton,Impact,sans-serif;font-style:italic;line-height:1;color:var(--green-deep)}
+  .evt .date .d{font-size:44px;letter-spacing:-.01em}
+  .evt .date .m{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.6);margin-top:6px}
+  .evt .info h4{margin:0 0 6px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:24px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep)}
+  .evt .info .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(5,59,34,.7);letter-spacing:.06em}
+  .evt .info .meta b{color:var(--green-deep)}
+  .evt .type{font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:rgba(5,59,34,.7)}
+  .evt .cta{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:99px;background:var(--green-deep);color:var(--cream);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:13px;text-transform:uppercase;border:1.5px solid var(--green-deep);transition:transform .2s ease}
+  .evt .cta:hover{transform:translateY(-1px)}
+  .evt .cta.line{background:transparent;color:var(--green-deep)}
+  .evt .cta.disabled{opacity:.5;pointer-events:none;background:rgba(5,59,34,.1);color:rgba(5,59,34,.6);border-color:transparent}
+  .cal-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:24px;padding:18px;border-radius:18px;background:rgba(255,241,201,.7);border:1px solid rgba(5,59,34,.14)}
+  .cal-strip .d{text-align:center;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.5)}
+  .cal-strip .d .n{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:22px;line-height:1;color:var(--green-deep)}
+  .cal-strip .d .l{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(5,59,34,.6);margin-top:4px}
+  .cal-strip .d.active{background:var(--green-deep);color:var(--cream)}
+  .cal-strip .d.active .n,.cal-strip .d.active .l{color:var(--cream)}
+  .cal-strip .d.dot:after{content:"";display:block;width:5px;height:5px;border-radius:99px;background:var(--red);margin:6px auto 0}
+  @media(max-width:1080px){.evt{grid-template-columns:100px 1fr auto}.evt .type{display:none}}
+  @media(max-width:720px){.evt{grid-template-columns:1fr}.evt .date{display:flex;gap:14px;align-items:baseline}.cal-strip{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain"></div>
+
+<div data-shell="topbar" data-page="schedule" data-theme="light"></div>
+
+<main data-testid="schedule-page">
+  <section class="hero-wrap" data-testid="schedule-hero">
+    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> What's Next On The Move</p>
+    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="schedule-title">Schedule.</h1>
+    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
+      Runs, hikes, training sessions and campaign meetups.
+      Everything free, everything open, everything pointed at Sudan.
+    </p>
+  </section>
+
+  <section data-testid="schedule-filters">
+    <div class="cal-strip reveal" data-testid="cal-strip">
+      <div class="d"><div class="n">14</div><div class="l">Mon</div></div>
+      <div class="d dot active"><div class="n">15</div><div class="l">Tue</div></div>
+      <div class="d dot"><div class="n">16</div><div class="l">Wed</div></div>
+      <div class="d"><div class="n">17</div><div class="l">Thu</div></div>
+      <div class="d dot"><div class="n">18</div><div class="l">Fri</div></div>
+      <div class="d dot"><div class="n">19</div><div class="l">Sat</div></div>
+      <div class="d"><div class="n">20</div><div class="l">Sun</div></div>
+    </div>
+    <div class="filters" data-testid="type-filters">
+      <span class="chip active" data-testid="filter-all">All</span>
+      <span class="chip" data-testid="filter-runs">Runs</span>
+      <span class="chip" data-testid="filter-hikes">Hikes</span>
+      <span class="chip" data-testid="filter-training">Training</span>
+      <span class="chip" data-testid="filter-events">Events</span>
+      <span class="chip" data-testid="filter-southampton">Southampton</span>
+      <span class="chip" data-testid="filter-london">London</span>
+    </div>
+    <div class="events" data-testid="events-list">
+      <div class="evt reveal" data-testid="evt-1">
+        <div class="date"><div class="d">15</div><div class="m">Apr · Tue</div></div>
+        <div class="info">
+          <h4>Sunset Common Run · 5k</h4>
+          <div class="meta"><span><b>18:30</b> · The Common, Southampton</span><span>Pace: Easy · social</span><span>Free</span></div>
+        </div>
+        <div class="type">Run</div>
+        <a class="cta" href="#" data-testid="evt-1-rsvp">RSVP</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-2">
+        <div class="date"><div class="d">18</div><div class="m">Apr · Fri</div></div>
+        <div class="info">
+          <h4>Tempo Track Session</h4>
+          <div class="meta"><span><b>07:00</b> · Highfield Track</span><span>Pace: Threshold</span><span>Free</span></div>
+        </div>
+        <div class="type">Training</div>
+        <a class="cta" href="#" data-testid="evt-2-rsvp">RSVP</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-3">
+        <div class="date"><div class="d">19</div><div class="m">Apr · Sat</div></div>
+        <div class="info">
+          <h4>Long Run · 16k</h4>
+          <div class="meta"><span><b>08:00</b> · Riverside Park</span><span>Pace: Steady</span><span>All welcome</span></div>
+        </div>
+        <div class="type">Run</div>
+        <a class="cta" href="#" data-testid="evt-3-rsvp">RSVP</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-4">
+        <div class="date"><div class="d">27</div><div class="m">Apr · Sun</div></div>
+        <div class="info">
+          <h4>South Downs Hike · 18k</h4>
+          <div class="meta"><span><b>08:30</b> · Winchester → QE Country Park</span><span>Coach from Southampton</span><span>£5 · covers transport</span></div>
+        </div>
+        <div class="type">Hike</div>
+        <a class="cta" href="#" data-testid="evt-4-rsvp">RSVP</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-5">
+        <div class="date"><div class="d">04</div><div class="m">May · Sun</div></div>
+        <div class="info">
+          <h4>Run For Sudan · Southampton Marathon Cohort</h4>
+          <div class="meta"><span><b>09:00</b> · Central Parks Start</span><span>Marathon / Half / 10k</span><span>Bib required</span></div>
+        </div>
+        <div class="type">Campaign</div>
+        <a class="cta line" href="/run-for-sudan.html" data-testid="evt-5-details">Details</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-6">
+        <div class="date"><div class="d">11</div><div class="m">May · Sun</div></div>
+        <div class="info">
+          <h4>London Chapter Kickoff · Regent's Park</h4>
+          <div class="meta"><span><b>10:00</b> · Regent's Park hub</span><span>5k social + coffee</span><span>Free</span></div>
+        </div>
+        <div class="type">Event</div>
+        <a class="cta" href="#" data-testid="evt-6-rsvp">RSVP</a>
+      </div>
+      <div class="evt reveal" data-testid="evt-7">
+        <div class="date"><div class="d">18</div><div class="m">May · Sun</div></div>
+        <div class="info">
+          <h4>Chapter Leaders' Breakfast</h4>
+          <div class="meta"><span><b>09:30</b> · Invite only</span><span>Ambassadors + hosts</span><span>—</span></div>
+        </div>
+        <div class="type">Event</div>
+        <a class="cta disabled" href="#" data-testid="evt-7-invite">Invite only</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-row light reveal" data-testid="schedule-cta">
+    <div>
+      <h3 style="color:var(--green-deep)">Add to your calendar.</h3>
+      <p style="color:rgba(5,59,34,.7)">Subscribe to the Nile Active calendar and never miss a start line.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill-dark" href="#" data-testid="cta-subscribe">Subscribe</a>
+      <a class="btn line-dark" href="/join.html" data-testid="cta-join">Join The Movement</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="light"></div>
+<script src="/assets/nile-shell.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  }));
+</script>
+</body>
+</html>

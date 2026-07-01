@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Run For Sudan</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/nile.css"/>
+<style>
+  body{background:var(--green-deep);color:var(--cream)}
+  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(100deg, rgba(3,25,15,0.94) 0%, rgba(3,32,19,0.82) 34%, rgba(5,59,34,0.5) 60%, rgba(5,59,34,0.1) 100%),
+      url("/img/rfs1_right.jpg");
+    background-repeat:no-repeat;background-size:cover, cover;background-position:center, 90% center}
+  .hero-poster{position:absolute;right:56px;top:0;bottom:0;width:38%;background:url("/img/rfs1_left.jpg") center/cover no-repeat;border-radius:0 0 22px 22px;box-shadow:0 40px 90px rgba(0,0,0,.4);opacity:.98}
+  .hero-wrap{padding:72px 54px 20px;max-width:1440px;position:relative;z-index:3}
+  .hero-wrap .col{max-width:640px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:20px 54px}
+  .fact{padding:20px;border-radius:18px;background:rgba(3,32,19,.44);border:1px solid rgba(246,232,189,.2);backdrop-filter:blur(14px)}
+  .fact .k{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,232,189,.65);font-weight:800}
+  .fact .v{margin-top:8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:36px;line-height:1;letter-spacing:.01em}
+  .fact .s{margin-top:6px;font-size:13px;color:rgba(246,232,189,.7)}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+  .step{padding:22px;border-radius:18px;background:rgba(3,32,19,.42);border:1px solid rgba(246,232,189,.18);backdrop-filter:blur(12px);position:relative}
+  .step .n{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--red);font-size:14px;letter-spacing:.4em}
+  .step h4{margin:8px 0;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;color:var(--cream);text-transform:uppercase}
+  .step p{margin:0;font-size:13px;line-height:1.55;color:rgba(246,232,189,.78)}
+  .progress{margin-top:24px;padding:26px;border-radius:22px;background:linear-gradient(160deg,rgba(6,54,32,.66),rgba(5,59,34,.38));border:1px solid rgba(246,232,189,.2);backdrop-filter:blur(16px)}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .progress .amt{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:52px;line-height:1;color:var(--cream)}
+  .progress .goal{font-size:14px;color:rgba(246,232,189,.7);letter-spacing:.14em;text-transform:uppercase}
+  .bar{height:14px;border-radius:99px;background:rgba(3,32,19,.6);overflow:hidden;border:1px solid rgba(246,232,189,.14)}
+  .bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#F4B7B3);border-radius:99px;transition:width 2s ease-out}
+  .leaderboard{margin-top:18px;display:grid;gap:10px}
+  .lb-row{display:grid;grid-template-columns:40px 1fr 100px 130px;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(3,32,19,.5);border:1px solid rgba(246,232,189,.14);font-size:14px}
+  .lb-row .rank{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--red);font-size:20px}
+  .lb-row .name{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:18px;letter-spacing:.02em}
+  .lb-row .km{font-family:Anton,Impact,sans-serif;font-style:italic;color:rgba(246,232,189,.72)}
+  .lb-row .raised{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--cream);text-align:right}
+  .gallery{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:10px}
+  .gtile{border-radius:14px;background:linear-gradient(160deg,var(--green),var(--green-deep));border:1px solid rgba(246,232,189,.16);display:flex;align-items:flex-end;padding:14px;color:rgba(246,232,189,.7);font-size:12px;letter-spacing:.22em;text-transform:uppercase;position:relative;overflow:hidden}
+  .gtile:nth-child(1){background:url("/img/rfs2_left.jpg") center/cover no-repeat}
+  .gtile:nth-child(4){background:url("/img/rfs2_right.jpg") center/cover no-repeat}
+  .gtile:nth-child(6){grid-column:span 2;background:url("/img/rfs1_left.jpg") center/cover no-repeat}
+  .gtile span{background:rgba(3,25,15,.7);padding:6px 10px;border-radius:99px;backdrop-filter:blur(6px);z-index:2;color:var(--cream)}
+  .sponsors{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .sp{padding:16px;border-radius:14px;background:rgba(255,241,201,.08);border:1px solid rgba(246,232,189,.2);text-align:center;font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;color:rgba(246,232,189,.86)}
+  @media(max-width:1080px){.facts,.steps,.gallery,.sponsors{grid-template-columns:1fr 1fr}.hero-poster{display:none}.lb-row{grid-template-columns:32px 1fr 90px}}
+  @media(max-width:720px){.facts,.steps,.gallery,.sponsors{grid-template-columns:1fr}.hero-wrap{padding:56px 22px 20px}.progress{padding:22px}}
+</style>
+</head>
+<body>
+<div class="art"></div>
+<div class="grain on-dark"></div>
+
+<div data-shell="topbar" data-page="campaigns" data-theme="dark"></div>
+
+<main data-testid="rfs-page">
+  <section class="hero-wrap" data-testid="rfs-hero" style="max-width:none">
+    <div class="hero-poster reveal" aria-hidden="true"></div>
+    <div class="col">
+      <p class="eyebrow reveal" style="color:rgba(246,232,189,.72)"><span class="dot"></span> Founding Campaign · 2024/25</p>
+      <h1 class="h1 reveal" data-testid="rfs-title" style="color:var(--cream);text-shadow:0 20px 60px rgba(0,0,0,.35)">Run<br/>For<br/>Sudan.</h1>
+      <p class="lede reveal" data-testid="rfs-lede" style="color:rgba(246,232,189,.9)">
+        The campaign that started the movement. One start line, one hundred runners in green,
+        and a city rallied around Sudan. This is the story so far — and the next chapters.
+      </p>
+      <p class="arabic reveal" style="color:rgba(246,232,189,.86)">اجري لي وطنك · اجري لي السودان</p>
+    </div>
+  </section>
+
+  <div class="facts" data-testid="rfs-facts" data-animate="counters">
+    <div class="fact reveal"><div class="k">Distance</div><div class="v">Marathon</div><div class="s">Southampton course</div></div>
+    <div class="fact reveal"><div class="k">Runners</div><div class="v"><span data-count="96">0</span></div><div class="s">Green block on the start line</div></div>
+    <div class="fact reveal"><div class="k">Raised</div><div class="v">£<span data-count="9860">0</span></div><div class="s">Placeholder · syncs live</div></div>
+    <div class="fact reveal"><div class="k">Societies</div><div class="v"><span data-count="31">0</span></div><div class="s">University coalition</div></div>
+  </div>
+
+  <section data-testid="rfs-steps">
+    <p class="sec-kick reveal" style="color:rgba(246,232,189,.6)">01 · How To Join</p>
+    <h2 class="sec-title reveal" style="color:var(--cream)">Four steps to the start line.</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h4>Sign up</h4><p>Grab a Run For Sudan bib and get added to the pace-team WhatsApp.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4>Train</h4><p>Weekly group runs at the Common — all paces, all levels welcome.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4>Fundraise</h4><p>Set up your JustGiving page (link opens when live) — sponsor-a-km enabled.</p></div>
+      <div class="step reveal"><div class="n">04</div><h4>Show up</h4><p>Turn up in green. Run. Meet the community at the finish tent.</p></div>
+    </div>
+  </section>
+
+  <section data-testid="rfs-progress">
+    <p class="sec-kick reveal" style="color:rgba(246,232,189,.6)">02 · Fundraising Progress</p>
+    <h2 class="sec-title reveal" style="color:var(--cream)">Every kilometre is a receipt.</h2>
+    <div class="progress reveal">
+      <div class="row">
+        <div>
+          <div class="amt">£<span data-count="9860" data-testid="rfs-raised">0</span></div>
+          <div class="goal">Raised of £25,000 target · placeholder</div>
+        </div>
+        <span class="pill on-dark">Live · syncs with JustGiving</span>
+      </div>
+      <div class="bar" data-testid="rfs-progress-bar"><div class="fill" data-target="39"></div></div>
+      <div class="leaderboard" data-testid="rfs-leaderboard">
+        <div class="lb-row"><span class="rank">01</span><span class="name">Team Southampton Med</span><span class="km">142 km</span><span class="raised">£1,240</span></div>
+        <div class="lb-row"><span class="rank">02</span><span class="name">The Common Runners</span><span class="km">118 km</span><span class="raised">£980</span></div>
+        <div class="lb-row"><span class="rank">03</span><span class="name">Nile Fest Crew</span><span class="km">96 km</span><span class="raised">£820</span></div>
+        <div class="lb-row"><span class="rank">04</span><span class="name">Highfield Hikers</span><span class="km">74 km</span><span class="raised">£560</span></div>
+        <div class="lb-row"><span class="rank">05</span><span class="name">Solent Sunrise Squad</span><span class="km">58 km</span><span class="raised">£420</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-testid="rfs-gallery">
+    <p class="sec-kick reveal" style="color:rgba(246,232,189,.6)">03 · From The Day</p>
+    <h2 class="sec-title reveal" style="color:var(--cream)">Green on the start line.</h2>
+    <div class="gallery">
+      <div class="gtile reveal"><span>Bib pickup</span></div>
+      <div class="gtile reveal"><span>Warm-up</span></div>
+      <div class="gtile reveal"><span>Km 12</span></div>
+      <div class="gtile reveal"><span>Cheer point</span></div>
+      <div class="gtile reveal"><span>Finish line</span></div>
+      <div class="gtile reveal"><span>Tea &amp; coffee stand</span></div>
+      <div class="gtile reveal"><span>Team photo</span></div>
+      <div class="gtile reveal"><span>Sunset</span></div>
+    </div>
+  </section>
+
+  <section data-testid="rfs-sponsors">
+    <p class="sec-kick reveal" style="color:rgba(246,232,189,.6)">04 · With The Support Of</p>
+    <h2 class="sec-title reveal" style="color:var(--cream)">Champions &amp; partners.</h2>
+    <div class="sponsors">
+      <div class="sp reveal">Sadam Koumi · Olympian</div>
+      <div class="sp reveal">Mahamed Mahamed · Marathoner</div>
+      <div class="sp reveal">ABP Southampton Marathon</div>
+      <div class="sp reveal">30+ SU Societies</div>
+    </div>
+  </section>
+
+  <div class="cta-row reveal" data-testid="rfs-cta">
+    <div>
+      <h3>Take a bib. Take a start line.</h3>
+      <p>Registration opens seasonally. Add your name to the next Run For Sudan cohort.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill" href="/join.html" data-testid="cta-signup">Sign Up</a>
+      <a class="btn line" href="/impact.html" data-testid="cta-impact">See Impact</a>
+      <a class="btn link-red" href="#" data-testid="cta-donate">Donate</a>
+    </div>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="dark"></div>
+<script src="/assets/nile-shell.js"></script>
+<script>
+  // animate progress bar when it enters viewport
+  const bar = document.querySelector('.bar .fill');
+  if(bar){
+    const t = parseInt(bar.dataset.target||'0',10);
+    new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){bar.style.width=t+'%';o.disconnect();}})},{threshold:.3}).observe(bar);
+  }
+</script>
+</body>
+</html>
