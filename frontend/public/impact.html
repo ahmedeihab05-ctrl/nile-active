@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — Impact</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --green-deep:#053B22;
+    --green:#075F36;
+    --green-mid:#0E6A3E;
+    --green-poster:#1F8C55;
+    --cream:#F6E8BD;
+    --cream-soft:#FFF1C9;
+    --ink:#02170D;
+    --red:#D9342B;
+    --glass:rgba(5,59,34,0.34);
+    --glass-line:rgba(246,232,189,0.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--green-deep);color:var(--cream);font-family:Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- background art layer ---------- */
+  .art{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      /* readable overlay: darker on the left where text lives, lighter on the right */
+      linear-gradient(100deg,
+        rgba(3,25,15,0.94) 0%,
+        rgba(3,32,19,0.86) 28%,
+        rgba(5,59,34,0.62) 52%,
+        rgba(5,59,34,0.28) 72%,
+        rgba(5,59,34,0.10) 100%),
+      radial-gradient(60% 80% at 82% 55%, rgba(31,140,85,0.55) 0%, rgba(5,59,34,0.0) 70%),
+      url("https://customer-assets.emergentagent.com/job_layout-refinement-14/artifacts/hw1xhfgv_5587F329-42D6-4BCE-86C4-1C03823E932C.jpeg");
+    background-repeat:no-repeat;
+    background-size:cover, cover, cover;
+    background-position:center, 78% 40%, 74% center;
+  }
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.28;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.91  0 0 0 0 0.74  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  main{position:relative;z-index:2}
+
+  /* ---------- topbar (matches landing v8) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;
+    height:84px;padding:0 54px;
+    background:linear-gradient(90deg, rgba(3,32,19,0.72) 0%, rgba(5,59,34,0.5) 48%, rgba(7,95,54,0.28) 100%);
+    border-bottom:1px solid rgba(246,232,189,0.22);
+    box-shadow:inset 0 1px 0 rgba(246,232,189,0.18), 0 18px 52px rgba(0,0,0,0.18);
+    backdrop-filter:blur(22px) saturate(1.3);
+    -webkit-backdrop-filter:blur(22px) saturate(1.3);
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:var(--cream);font-family:Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;line-height:.9}
+  .brand .mk{font-size:26px;transform:skewX(-8deg);text-transform:uppercase}
+  .brand .mk small{display:block;font-size:11px;letter-spacing:.34em;font-family:Archivo,sans-serif;font-weight:700;transform:skewX(8deg);color:rgba(246,232,189,.7);margin-top:4px}
+  .nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,42px);margin-left:auto;margin-right:18px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,232,189,.92)}
+  .nav a{opacity:.86;transition:opacity .2s ease, transform .2s ease}
+  .nav a:hover{opacity:1;transform:translateY(-1px)}
+  .nav a.active{opacity:1;border-bottom:2px solid var(--cream);padding-bottom:4px}
+  .nav-actions{display:flex;gap:10px}
+  .nb{display:inline-flex;align-items:center;justify-content:center;min-width:108px;height:44px;border-radius:999px;border:1.5px solid rgba(246,232,189,.86);color:var(--cream);font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;transition:transform .2s ease, background .2s ease}
+  .nb:hover{transform:translateY(-1px)}
+  .nb.primary{background:var(--cream);border-color:var(--cream);color:var(--green-deep)}
+  .nb.primary:hover{background:var(--cream-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 54px 40px;max-width:1320px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:rgba(246,232,189,.72);font-weight:800;margin:0 0 22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:99px;background:var(--red);box-shadow:0 0 0 4px rgba(217,52,43,.18)}
+  .h1{margin:0;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:.95;padding-top:.14em;text-transform:uppercase;color:var(--cream);font-size:clamp(88px,14vw,220px);text-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lede{max-width:640px;margin:22px 0 0;font-size:19px;line-height:1.55;color:rgba(246,232,189,.9)}
+  .arabic{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:22px;color:rgba(246,232,189,.86);margin-top:14px;direction:rtl;letter-spacing:.02em}
+
+  /* ---------- counter grid ---------- */
+  .counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:26px 54px 8px;max-width:1440px}
+  .tile{
+    position:relative;padding:52px 22px 20px;border-radius:20px;
+    background:linear-gradient(160deg, rgba(6,54,32,.62) 0%, rgba(5,59,34,.36) 100%);
+    border:1px solid rgba(246,232,189,.22);
+    box-shadow:inset 0 1px 0 rgba(246,232,189,.16), 0 24px 60px rgba(0,0,0,.22);
+    backdrop-filter:blur(18px) saturate(1.2);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);
+    overflow:hidden;
+  }
+  .tile:before{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:999px;background:radial-gradient(closest-side, rgba(246,232,189,.14), transparent 70%)}
+  .tile .k{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,232,189,.7);font-weight:800}
+  .tile .num{margin:8px 0 4px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(44px,4.6vw,68px);line-height:1;color:var(--cream);letter-spacing:-.01em}
+  .tile .num sup{font-size:.4em;vertical-align:top;margin-right:2px;opacity:.75}
+  .tile .sub{font-size:13px;color:rgba(246,232,189,.7);letter-spacing:.02em}
+  .tile .pill{position:absolute;top:14px;left:16px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid rgba(246,232,189,.28);color:rgba(246,232,189,.82);background:rgba(3,32,19,.55)}
+
+  /* ---------- section styling ---------- */
+  section{padding:56px 54px}
+  .sec-title{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(38px,5vw,64px);letter-spacing:-.01em;line-height:.95;margin:0 0 6px;color:var(--cream);text-transform:uppercase}
+  .sec-kick{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(246,232,189,.6);font-weight:800;margin-bottom:10px}
+
+  /* milestone list */
+  .milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .mile{padding:22px;border-radius:18px;background:rgba(3,32,19,.42);border:1px solid rgba(246,232,189,.18);backdrop-filter:blur(14px)}
+  .mile b{display:block;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:34px;color:var(--cream);margin-bottom:8px;letter-spacing:.01em}
+  .mile p{margin:0;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)}
+  .mile .tag{display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:rgba(217,52,43,.15);color:#F4B7B3;border:1px solid rgba(217,52,43,.4);margin-bottom:12px}
+
+  /* endorsements */
+  .endorse{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .card{padding:22px;border-radius:18px;background:linear-gradient(160deg, rgba(6,54,32,.6), rgba(5,59,34,.34));border:1px solid rgba(246,232,189,.22);backdrop-filter:blur(16px)}
+  .card .role{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.7);margin-bottom:8px}
+  .card .name{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:30px;color:var(--cream);letter-spacing:.01em}
+  .card .bio{margin-top:8px;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)}
+
+  /* media strip */
+  .press{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .press span{padding:10px 16px;border:1px solid rgba(246,232,189,.28);border-radius:99px;font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:14px;text-transform:uppercase;color:rgba(246,232,189,.9);background:rgba(3,32,19,.4);backdrop-filter:blur(10px)}
+
+  /* transparency block */
+  .flow{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:26px}
+  .flow .card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .flow .card li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(3,32,19,.5);border:1px solid rgba(246,232,189,.14);font-size:14px}
+  .flow .card li b{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--cream);font-size:18px;letter-spacing:.02em}
+
+  /* CTA */
+  .cta{margin:20px 54px 40px;padding:34px 40px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    background:linear-gradient(100deg, rgba(246,232,189,.94) 0%, rgba(246,232,189,.78) 60%, rgba(246,232,189,.6) 100%);
+    color:var(--green-deep);border:1px solid rgba(246,232,189,.6);box-shadow:0 30px 80px rgba(0,0,0,.28)}
+  .cta h3{margin:0;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.01em;text-transform:uppercase;line-height:1;color:var(--green-deep)}
+  .cta p{margin:6px 0 0;font-size:14px;color:rgba(3,32,19,.7);max-width:520px}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cta .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border-radius:99px;font-family:Anton,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:15px;transition:transform .2s ease}
+  .cta .btn:hover{transform:translateY(-2px)}
+  .cta .btn.fill{background:var(--green-deep);color:var(--cream)}
+  .cta .btn.line{background:transparent;color:var(--green-deep);border:1.5px solid var(--green-deep)}
+  .cta .btn.link{background:transparent;color:var(--red);border-bottom:2px solid var(--red);border-radius:0;height:44px;padding:0 4px}
+
+  /* footer */
+  footer{padding:22px 54px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(246,232,189,.18);background:rgba(3,25,15,.5);backdrop-filter:blur(14px)}
+  footer .l{display:flex;gap:22px;align-items:center;font-size:13px;color:rgba(246,232,189,.8);letter-spacing:.06em}
+  footer .l a:hover{color:var(--cream)}
+  footer .r{display:flex;gap:14px;align-items:center;font-family:Anton,Impact,sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:rgba(246,232,189,.7)}
+  footer .r .ar{font-family:Amiri,serif;letter-spacing:0;font-size:16px;color:var(--cream)}
+
+  /* enter animation */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media (max-width:1080px){
+    .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .milestones{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr}
+    .endorse{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .topbar{padding:0 20px;height:72px}
+    .nav{display:none}
+    .nb{min-width:auto;padding:0 16px;height:40px;font-size:13px}
+    .hero{padding:60px 22px 22px}
+    section{padding:44px 22px}
+    .counters{padding:22px 22px 6px;grid-template-columns:1fr 1fr}
+    .milestones{grid-template-columns:1fr}
+    .cta{margin:16px 22px 30px;padding:26px 22px}
+    footer{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="art" data-testid="impact-bg-art"></div>
+<div class="grain"></div>
+
+<main data-testid="impact-page">
+  <!-- ============ NAV ============ -->
+  <header class="topbar" data-testid="impact-topbar">
+    <a class="brand" href="/nile.html" data-testid="brand-home-link">
+      <span class="mk">Nile<small>Active · Est. 2025</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-testid="main-nav">
+      <a href="/nile.html" data-testid="nav-about">About</a>
+      <a href="#" data-testid="nav-schedule">Schedule</a>
+      <a href="#" data-testid="nav-chapters">Chapters</a>
+      <a href="#" data-testid="nav-campaigns">Campaigns</a>
+      <a href="/impact.html" class="active" data-testid="nav-impact">Impact</a>
+      <a href="#" data-testid="nav-media">Media</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nb" href="#" data-testid="nav-donate-btn">Donate</a>
+      <a class="nb primary" href="#" data-testid="nav-join-btn">Join</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-testid="impact-hero">
+    <p class="eyebrow reveal"><span class="dot"></span> The Movement in Motion</p>
+    <h1 class="h1 reveal" data-testid="impact-title">Impact</h1>
+    <p class="lede reveal" data-testid="impact-lede">
+      Every kilometre, every pound raised, every hand on the start line —
+      this is where Nile Active turns movement into measurable change for Sudan.
+    </p>
+    <p class="arabic reveal">الحركة بركة</p>
+  </section>
+
+  <!-- ============ LIVE COUNTERS ============ -->
+  <div class="counters" data-testid="impact-counters">
+    <div class="tile reveal" data-testid="counter-km">
+      <span class="pill">Live · Placeholder</span>
+      <div class="k">Kilometres for Sudan</div>
+      <div class="num" data-count="128540" data-decimals="0">0</div>
+      <div class="sub">Logged across the community · syncs from Strava soon</div>
+    </div>
+    <div class="tile reveal" data-testid="counter-raised">
+      <span class="pill">Live · Placeholder</span>
+      <div class="k">Raised for Sudan</div>
+      <div class="num"><sup>£</sup><span data-count="9860" data-decimals="0">0</span></div>
+      <div class="sub">Channelled via Sadagaat &amp; Ethar</div>
+    </div>
+    <div class="tile reveal" data-testid="counter-runners">
+      <span class="pill">Growing</span>
+      <div class="k">Runners in the Movement</div>
+      <div class="num" data-count="96" data-decimals="0">0</div>
+      <div class="sub">On the ground at Run For Sudan</div>
+    </div>
+    <div class="tile reveal" data-testid="counter-chapters">
+      <span class="pill">Phase 1</span>
+      <div class="k">Chapters &amp; Societies</div>
+      <div class="num" data-count="31" data-decimals="0">0</div>
+      <div class="sub">Southampton chapter + 30 partner societies</div>
+    </div>
+  </div>
+
+  <!-- ============ MILESTONES ============ -->
+  <section data-testid="milestones">
+    <p class="sec-kick reveal">01 · The Run For Sudan Story</p>
+    <h2 class="sec-title reveal">One start line. A whole city moving.</h2>
+    <div class="milestones">
+      <div class="mile reveal">
+        <span class="tag">Southampton Marathon</span>
+        <b>~100 runners</b>
+        <p>Nile Active turned out one of the largest single-cause blocks at the Southampton Marathon, running in green for Sudan.</p>
+      </div>
+      <div class="mile reveal">
+        <span class="tag">Community</span>
+        <b>30+ societies</b>
+        <p>Over thirty University of Southampton societies rallied behind the campaign — the widest cross-society coalition of the year.</p>
+      </div>
+      <div class="mile reveal">
+        <span class="tag">Fundraising</span>
+        <b>~£10,000 raised</b>
+        <p>Channelled through Sadagaat and Ethar to reach families and infrastructure inside Sudan.</p>
+      </div>
+      <div class="mile reveal">
+        <span class="tag">Culture</span>
+        <b>Tea &amp; coffee stand</b>
+        <p>A Sudanese tea and Ethiopian coffee stand at the finish line — culture, hospitality and hydration in one place.</p>
+      </div>
+      <div class="mile reveal">
+        <span class="tag">Champions</span>
+        <b>Olympians on board</b>
+        <p>Backed by Sudanese Olympic sprinter Sadam Koumi and British marathon runner Mahamed Mahamed.</p>
+      </div>
+      <div class="mile reveal">
+        <span class="tag">Momentum</span>
+        <b>National coverage</b>
+        <p>Featured on BBC Radio, Daily Echo, In Common, MSN, Yahoo News and the official Southampton Marathon channels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENDORSEMENTS ============ -->
+  <section data-testid="endorsements">
+    <p class="sec-kick reveal">02 · Voices Behind The Movement</p>
+    <h2 class="sec-title reveal">Athletes standing with Sudan.</h2>
+    <div class="endorse">
+      <div class="card reveal" data-testid="endorse-sadam">
+        <div class="role">Sudanese Olympian · 400m</div>
+        <div class="name">Sadam Koumi</div>
+        <p class="bio">Team Sudan Olympian and a symbol of Sudanese athletics — an early public voice supporting Run For Sudan and the wider Nile Active mission.</p>
+      </div>
+      <div class="card reveal" data-testid="endorse-mahamed">
+        <div class="role">British Marathon Runner</div>
+        <div class="name">Mahamed Mahamed</div>
+        <p class="bio">Southampton-raised elite marathoner. Backing the local movement and its message that sport can carry real humanitarian weight.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRESS ============ -->
+  <section data-testid="press">
+    <p class="sec-kick reveal">03 · As Heard &amp; Seen</p>
+    <h2 class="sec-title reveal">The story travelled.</h2>
+    <div class="press reveal">
+      <span>BBC Radio</span>
+      <span>Daily Echo</span>
+      <span>In Common</span>
+      <span>MSN</span>
+      <span>Yahoo News</span>
+      <span>ABP Southampton Marathon</span>
+    </div>
+  </section>
+
+  <!-- ============ MONEY FLOW ============ -->
+  <section data-testid="transparency">
+    <p class="sec-kick reveal">04 · Where The Money Goes</p>
+    <h2 class="sec-title reveal">Transparent by design.</h2>
+    <div class="flow">
+      <div class="card reveal" data-testid="flow-partners">
+        <div class="role" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.7)">Delivery Partners</div>
+        <div class="name" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;color:var(--cream);margin-top:6px">Sadagaat &amp; Ethar</div>
+        <p class="bio" style="margin-top:10px;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)">
+          Funds raised through Nile Active reach Sudan through two established, on-the-ground humanitarian partners. Nile Active operates as a CIC — funds are ring-fenced for the cause, not the platform.
+        </p>
+        <ul>
+          <li><span>Emergency food &amp; medical aid</span><b>Sadagaat</b></li>
+          <li><span>Family support &amp; infrastructure</span><b>Ethar</b></li>
+          <li><span>Gift Aid eligible <em style="opacity:.7;font-style:normal">(coming soon)</em></span><b>JustGiving</b></li>
+        </ul>
+      </div>
+      <div class="card reveal" data-testid="flow-status">
+        <div class="role" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,232,189,.7)">Status</div>
+        <div class="name" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;color:var(--cream);margin-top:6px">Nile Active CIC</div>
+        <p class="bio" style="margin-top:10px;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)">
+          A Community Interest Company built to scale into a national movement platform — endurance sport, adventure, chapters and fundraising, all measurable, all transparent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <div class="cta reveal" data-testid="impact-cta">
+    <div>
+      <h3>Move with us.</h3>
+      <p>Join a run, start a fundraiser, or bring Nile Active to your city. Every kilometre counts toward the next milestone.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill" href="#" data-testid="cta-join">Join The Movement</a>
+      <a class="btn line" href="#" data-testid="cta-fundraise">Start Fundraising</a>
+      <a class="btn link" href="#" data-testid="cta-donate">Donate</a>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-testid="impact-footer">
+    <div class="l">
+      <a href="mailto:active@thenilefest.com" data-testid="footer-email">active@thenilefest.com</a>
+      <a href="https://instagram.com/nile.active" data-testid="footer-instagram">@nile.active</a>
+    </div>
+    <div class="r">
+      <span class="ar">الحركة بركة</span>
+      <span>Movement is blessing</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // -------- reveal-on-scroll --------
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // -------- animated counters (placeholder) --------
+  const easeOutCubic = t => 1 - Math.pow(1-t, 3);
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const dur = 1800;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start) / dur);
+      const val = target * easeOutCubic(p);
+      el.textContent = val.toLocaleString(undefined, {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const cIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-count]').forEach(animateCount);
+        // and any bare data-count spans inside
+        cIO.unobserve(e.target);
+      }
+    });
+  },{threshold:0.35});
+  document.querySelectorAll('[data-testid="impact-counters"] .tile').forEach(t=>cIO.observe(t));
+</script>
+</body>
+</html>
