@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --green-deep:#053B22;
+    --green:#075F36;
+    --green-mid:#0E6A3E;
+    --cream:#F6E8BD;
+    --cream-soft:#FFF1C9;
+    --ink:#02170D;
+    --red:#D9342B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--cream);color:var(--green-deep);font-family:Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- background art layer ---------- */
+  .art{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      /* readable overlay: cream veil on the left where copy sits, poster stays vivid on the right */
+      linear-gradient(100deg,
+        rgba(246,232,189,0.98) 0%,
+        rgba(246,232,189,0.94) 26%,
+        rgba(246,232,189,0.72) 42%,
+        rgba(246,232,189,0.36) 60%,
+        rgba(246,232,189,0.08) 80%,
+        rgba(246,232,189,0.0) 100%),
+      url("https://customer-assets.emergentagent.com/job_layout-refinement-14/artifacts/b7q6p8pd_ChatGPT%20Image%20Jul%201%2C%202026%20at%2009_30_37%20AM.jpg");
+    background-repeat:no-repeat;
+    background-size:cover, cover;
+    background-position:center, 78% center;
+  }
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  main{position:relative;z-index:2}
+
+  /* ---------- topbar (matches home + impact) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;
+    height:84px;padding:0 54px;
+    background:linear-gradient(90deg, rgba(246,232,189,0.72) 0%, rgba(246,232,189,0.5) 48%, rgba(255,241,201,0.28) 100%);
+    border-bottom:1px solid rgba(5,59,34,0.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 32px rgba(5,59,34,0.08);
+    backdrop-filter:blur(20px) saturate(1.2);
+    -webkit-backdrop-filter:blur(20px) saturate(1.2);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:52px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(5,59,34,.2))}
+  .nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,42px);margin-left:auto;margin-right:18px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-deep)}
+  .nav a{opacity:.78;transition:opacity .2s ease, transform .2s ease}
+  .nav a:hover{opacity:1;transform:translateY(-1px)}
+  .nav a.active{opacity:1;border-bottom:2px solid var(--green-deep);padding-bottom:4px}
+  .nav-actions{display:flex;gap:10px}
+  .nb{display:inline-flex;align-items:center;justify-content:center;min-width:108px;height:44px;border-radius:999px;border:1.5px solid var(--green-deep);color:var(--green-deep);font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;transition:transform .2s ease, background .2s ease}
+  .nb:hover{transform:translateY(-1px);background:rgba(5,59,34,.06)}
+  .nb.primary{background:var(--green-deep);border-color:var(--green-deep);color:var(--cream)}
+  .nb.primary:hover{background:var(--green);color:var(--cream-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:80px 54px 20px;max-width:1320px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:rgba(5,59,34,.7);font-weight:800;margin:0 0 20px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:99px;background:var(--red);box-shadow:0 0 0 4px rgba(217,52,43,.18)}
+  .h1{margin:0;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:.95;padding-top:.14em;text-transform:uppercase;color:var(--green-deep);font-size:clamp(88px,14vw,220px);text-shadow:0 4px 0 rgba(255,241,201,.4)}
+  .lede{max-width:640px;margin:22px 0 0;font-size:19px;line-height:1.6;color:rgba(5,59,34,.85)}
+  .arabic{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:22px;color:var(--green-deep);margin-top:14px;direction:rtl;letter-spacing:.02em;opacity:.85}
+
+  /* ---------- section styling ---------- */
+  section{padding:60px 54px;max-width:1440px}
+  .sec-title{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(38px,5vw,64px);letter-spacing:-.01em;line-height:.95;margin:0 0 6px;color:var(--green-deep);text-transform:uppercase}
+  .sec-kick{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800;margin-bottom:10px}
+
+  /* pull-quote / phrase feature */
+  .phrase{
+    padding:60px 54px 40px;max-width:1320px;position:relative;
+  }
+  .phrase .ar-big{
+    font-family:Amiri,serif;font-weight:700;direction:rtl;
+    font-size:clamp(60px,10vw,140px);line-height:1;color:var(--green-deep);
+    margin:0;letter-spacing:.02em;
+    text-shadow:0 6px 0 rgba(255,241,201,.55);
+  }
+  .phrase .trans{font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:-.01em;font-size:clamp(28px,3.6vw,48px);color:var(--green-deep);margin-top:14px;text-transform:uppercase}
+  .phrase .meaning{margin-top:10px;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.65);font-weight:800}
+  .phrase p.explain{max-width:620px;margin-top:24px;font-size:16px;line-height:1.65;color:rgba(5,59,34,.82)}
+
+  /* what we are / not */
+  .duality{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .duality .card{padding:26px 26px 24px;border-radius:20px;background:rgba(255,241,201,.88);border:1px solid rgba(5,59,34,.14);backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(5,59,34,.06)}
+  .duality .card.dark{background:linear-gradient(160deg, var(--green-deep), var(--green));color:var(--cream);border-color:rgba(246,232,189,.2)}
+  .duality .card h3{margin:0 0 14px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+  .duality .card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .duality .card li{font-size:15px;padding:8px 0;border-bottom:1px dashed rgba(5,59,34,.14);letter-spacing:.02em}
+  .duality .card.dark li{border-bottom-color:rgba(246,232,189,.18)}
+  .duality .card li:last-child{border-bottom:none}
+  .duality .card li b{font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;margin-right:8px}
+
+  /* four core actions */
+  .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .act{padding:24px;border-radius:20px;background:var(--green-deep);color:var(--cream);border:1px solid rgba(246,232,189,.22);position:relative;overflow:hidden;transition:transform .3s ease, box-shadow .3s ease}
+  .act:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(5,59,34,.35)}
+  .act:before{content:"";position:absolute;inset:auto -30% -60% auto;width:200px;height:200px;border-radius:999px;background:radial-gradient(closest-side, rgba(246,232,189,.14), transparent 70%)}
+  .act .no{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:14px;letter-spacing:.4em;color:rgba(246,232,189,.55)}
+  .act h4{margin:6px 0 10px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:42px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+  .act p{margin:0;font-size:14px;line-height:1.55;color:rgba(246,232,189,.82)}
+  .act ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:13px;color:rgba(246,232,189,.72)}
+  .act li:before{content:"— ";color:var(--red);font-weight:800}
+
+  /* movement journey */
+  .journey{margin-top:26px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
+  .step{padding:16px 12px;border-radius:14px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.14);text-align:center;position:relative;transition:transform .3s ease}
+  .step:hover{transform:translateY(-3px)}
+  .step .n{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:12px;letter-spacing:.32em;color:rgba(5,59,34,.5)}
+  .step .t{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:20px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--green-deep);margin-top:6px}
+  .step:not(:last-child):after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--red);font-size:20px;font-weight:900;z-index:2}
+
+  /* CIC / partners strip */
+  .about-flow{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:26px}
+  .flowcard{padding:26px;border-radius:20px;background:rgba(255,241,201,.9);border:1px solid rgba(5,59,34,.14);backdrop-filter:blur(8px)}
+  .flowcard.dark{background:linear-gradient(160deg,var(--green-deep),var(--green));color:var(--cream);border-color:rgba(246,232,189,.2)}
+  .flowcard h4{margin:0 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+  .flowcard .kick{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:800;color:rgba(5,59,34,.55);margin-bottom:6px}
+  .flowcard.dark .kick{color:rgba(246,232,189,.7)}
+  .flowcard p{font-size:14px;line-height:1.6;color:rgba(5,59,34,.82);margin:0}
+  .flowcard.dark p{color:rgba(246,232,189,.82)}
+  .partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .partners span{padding:12px 14px;border-radius:12px;background:rgba(5,59,34,.05);border:1px solid rgba(5,59,34,.12);font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;font-size:17px;color:var(--green-deep)}
+
+  /* CTA */
+  .cta{margin:24px 54px 40px;padding:34px 40px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    background:linear-gradient(100deg, var(--green-deep) 0%, var(--green) 100%);
+    color:var(--cream);border:1px solid rgba(246,232,189,.2);box-shadow:0 30px 80px rgba(0,0,0,.24)}
+  .cta h3{margin:0;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.01em;text-transform:uppercase;line-height:1;color:var(--cream)}
+  .cta p{margin:6px 0 0;font-size:14px;color:rgba(246,232,189,.78);max-width:520px}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cta .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border-radius:99px;font-family:Anton,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:15px;transition:transform .2s ease}
+  .cta .btn:hover{transform:translateY(-2px)}
+  .cta .btn.fill{background:var(--cream);color:var(--green-deep)}
+  .cta .btn.line{background:transparent;color:var(--cream);border:1.5px solid var(--cream)}
+  .cta .btn.link{background:transparent;color:#F4B7B3;border-bottom:2px solid var(--red);border-radius:0;height:44px;padding:0 4px}
+
+  /* footer */
+  footer{padding:22px 54px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(5,59,34,.14);background:rgba(255,241,201,.6);backdrop-filter:blur(14px)}
+  footer .l{display:flex;gap:22px;align-items:center;font-size:13px;color:rgba(5,59,34,.75);letter-spacing:.06em}
+  footer .l a:hover{color:var(--green-deep)}
+  footer .r{display:flex;gap:14px;align-items:center;font-family:Anton,Impact,sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:rgba(5,59,34,.62)}
+  footer .r .ar{font-family:Amiri,serif;letter-spacing:0;font-size:16px;color:var(--green-deep)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1080px){
+    .duality{grid-template-columns:1fr}
+    .actions{grid-template-columns:1fr 1fr}
+    .journey{grid-template-columns:1fr 1fr;gap:14px}
+    .step:not(:last-child):after{display:none}
+    .about-flow{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .topbar{padding:0 20px;height:72px}
+    .brand img{height:44px}
+    .nav{display:none}
+    .nb{min-width:auto;padding:0 16px;height:40px;font-size:13px}
+    .hero{padding:56px 22px 20px}
+    section, .phrase{padding:44px 22px}
+    .actions{grid-template-columns:1fr}
+    .cta{margin:16px 22px 30px;padding:26px 22px}
+    footer{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="art" data-testid="about-bg-art"></div>
+<div class="grain"></div>
+
+<main data-testid="about-page">
+  <!-- ============ NAV ============ -->
+  <header class="topbar" data-testid="about-topbar">
+    <a class="brand" href="/nile.html" data-testid="brand-home-link" aria-label="Nile Active home">
+      <img src="https://customer-assets.emergentagent.com/job_layout-refinement-14/artifacts/six7ekl7_NILE%20ACTIVE%20LOGO.png" alt="Nile Active"/>
+    </a>
+    <nav class="nav" aria-label="Main navigation" data-testid="main-nav">
+      <a href="/about.html" class="active" data-testid="nav-about">About</a>
+      <a href="#" data-testid="nav-schedule">Schedule</a>
+      <a href="#" data-testid="nav-chapters">Chapters</a>
+      <a href="#" data-testid="nav-campaigns">Campaigns</a>
+      <a href="/impact.html" data-testid="nav-impact">Impact</a>
+      <a href="#" data-testid="nav-media">Media</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nb" href="#" data-testid="nav-donate-btn">Donate</a>
+      <a class="nb primary" href="#" data-testid="nav-join-btn">Join</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-testid="about-hero">
+    <p class="eyebrow reveal"><span class="dot"></span> Who We Are</p>
+    <h1 class="h1 reveal" data-testid="about-title">About.</h1>
+    <p class="lede reveal" data-testid="about-lede">
+      Nile Active is not a charity website. It is a movement — where endurance sport,
+      culture and community turn into measurable humanitarian impact.
+      We started with Sudan. We're building something much bigger.
+    </p>
+    <p class="arabic reveal"><span dir="rtl">الحركة بركة</span> <span dir="ltr" style="font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.62);margin-inline-start:12px">— Movement is blessing</span></p>
+  </section>
+
+  <!-- ============ THE PHRASE ============ -->
+  <section class="phrase" data-testid="about-phrase">
+    <p class="sec-kick reveal">Our Guiding Phrase</p>
+    <p class="ar-big reveal">الحركة بركة</p>
+    <p class="trans reveal">Al Haraka Barakah</p>
+    <p class="meaning reveal">Movement · Is · Blessing</p>
+    <p class="explain reveal">
+      Three words. One idea. When we move together — physically, publicly, purposefully —
+      that motion carries weight. It raises money, raises voices, and raises up the
+      communities we run for. Every kilometre logged, every start line, every chapter meet-up
+      is a small act of blessing set in motion.
+    </p>
+  </section>
+
+  <!-- ============ WHAT WE ARE / ARE NOT ============ -->
+  <section data-testid="about-duality">
+    <p class="sec-kick reveal">01 · The Positioning</p>
+    <h2 class="sec-title reveal">A movement, not a monument.</h2>
+    <div class="duality">
+      <div class="card dark reveal" data-testid="what-we-are">
+        <h3>We are</h3>
+        <ul>
+          <li><b>Community-led.</b> Runs, hikes, trainings, meet-ups.</li>
+          <li><b>Cultural.</b> Sudanese identity worn with pride.</li>
+          <li><b>Premium.</b> Designed like a brand, run like a team.</li>
+          <li><b>Global &amp; scalable.</b> Chapters, cities, campuses, workplaces.</li>
+          <li><b>Measurable.</b> Every km, every pound, tracked and shown.</li>
+          <li><b>Inclusive.</b> Anyone who wants to move for good.</li>
+        </ul>
+      </div>
+      <div class="card reveal" data-testid="what-we-arent">
+        <h3>We are not</h3>
+        <ul>
+          <li><b>A charity cliché.</b> No pity, no dependence framing.</li>
+          <li><b>Corporate.</b> No suits, no jargon, no PDFs.</li>
+          <li><b>Religious.</b> Broadly inclusive, culturally rooted.</li>
+          <li><b>Political.</b> The cause is humanitarian, not partisan.</li>
+          <li><b>A student society.</b> Bigger stage, longer horizon.</li>
+          <li><b>A pop-up.</b> This is being built to last decades.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUR CORE ACTIONS ============ -->
+  <section data-testid="about-actions">
+    <p class="sec-kick reveal">02 · The Four Core Actions</p>
+    <h2 class="sec-title reveal">Everything routes back to these.</h2>
+    <div class="actions">
+      <div class="act reveal" data-testid="action-join">
+        <div class="no">01</div>
+        <h4>Join</h4>
+        <p>Runs, hikes, events, chapters.</p>
+        <ul>
+          <li>Local runs</li>
+          <li>Group hikes</li>
+          <li>City events</li>
+          <li>Chapter meet-ups</li>
+        </ul>
+      </div>
+      <div class="act reveal" data-testid="action-raise">
+        <div class="no">02</div>
+        <h4>Raise</h4>
+        <p>Turn kilometres into pounds.</p>
+        <ul>
+          <li>Personal fundraisers</li>
+          <li>Sponsor-a-km</li>
+          <li>Team pages</li>
+          <li>Chapter campaigns</li>
+        </ul>
+      </div>
+      <div class="act reveal" data-testid="action-support">
+        <div class="no">03</div>
+        <h4>Support</h4>
+        <p>Donate, wear it, show up.</p>
+        <ul>
+          <li>Direct donations</li>
+          <li>Merch drops</li>
+          <li>Volunteer roles</li>
+          <li>Cheer squads</li>
+        </ul>
+      </div>
+      <div class="act reveal" data-testid="action-build">
+        <div class="no">04</div>
+        <h4>Build</h4>
+        <p>Bring Nile Active to your city.</p>
+        <ul>
+          <li>Start a chapter</li>
+          <li>Become ambassador</li>
+          <li>Organise events</li>
+          <li>Lead the next 100</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CORE JOURNEY ============ -->
+  <section data-testid="about-journey">
+    <p class="sec-kick reveal">03 · The Movement Journey</p>
+    <h2 class="sec-title reveal">One start line leads to another.</h2>
+    <div class="journey">
+      <div class="step reveal"><div class="n">01</div><div class="t">Discover</div></div>
+      <div class="step reveal"><div class="n">02</div><div class="t">Join</div></div>
+      <div class="step reveal"><div class="n">03</div><div class="t">Show Up</div></div>
+      <div class="step reveal"><div class="n">04</div><div class="t">Community</div></div>
+      <div class="step reveal"><div class="n">05</div><div class="t">Fundraise</div></div>
+      <div class="step reveal"><div class="n">06</div><div class="t">Chapter</div></div>
+      <div class="step reveal"><div class="n">07</div><div class="t">Lead</div></div>
+    </div>
+  </section>
+
+  <!-- ============ CIC + PARTNERS ============ -->
+  <section data-testid="about-structure">
+    <p class="sec-kick reveal">04 · How It's Structured</p>
+    <h2 class="sec-title reveal">Built to scale, wired for transparency.</h2>
+    <div class="about-flow">
+      <div class="flowcard dark reveal" data-testid="structure-cic">
+        <div class="kick">Legal Structure</div>
+        <h4>Nile Active CIC</h4>
+        <p>
+          Nile Active is a Community Interest Company, ring-fenced for humanitarian impact.
+          Every campaign is delivered through vetted partners, and every pound is accounted for.
+          We're building the movement platform in phases — public site first,
+          then community accounts, then a fundraising &amp; kilometre-tracking layer, then a mobile app.
+        </p>
+      </div>
+      <div class="flowcard reveal" data-testid="structure-partners">
+        <div class="kick">Delivery Partners</div>
+        <h4>On-the-ground trust.</h4>
+        <p>Funds we raise for Sudan reach families through established humanitarian partners.</p>
+        <div class="partners">
+          <span>Sadagaat</span>
+          <span>Ethar</span>
+          <span>JustGiving (soon)</span>
+          <span>Gift Aid (soon)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <div class="cta reveal" data-testid="about-cta">
+    <div>
+      <h3>Ready to move?</h3>
+      <p>Pick your first step — join a run, start a fundraiser, or bring a chapter to your city.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn fill" href="#" data-testid="cta-join">Join The Movement</a>
+      <a class="btn line" href="/impact.html" data-testid="cta-impact">See Our Impact</a>
+      <a class="btn link" href="#" data-testid="cta-donate">Donate</a>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-testid="about-footer">
+    <div class="l">
+      <a href="mailto:active@thenilefest.com" data-testid="footer-email">active@thenilefest.com</a>
+      <a href="https://instagram.com/nile.active" data-testid="footer-instagram">@nile.active</a>
+    </div>
+    <div class="r">
+      <span class="ar">الحركة بركة</span>
+      <span>Movement is blessing</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
