@@ -114,7 +114,7 @@
     <div class="form-wrap reveal" data-testid="join-form-wrap">
       <div class="col-l">
         <h3 id="form-title">You chose: Join Local Runs.</h3>
-        <p id="form-desc">Drop your details — we'll add you to the pace-team WhatsApp and the weekly session list. Nothing spammy, just start lines.</p>
+        <p id="form-desc">We'll add you to the training crew and the weekly session list. No spam — just start lines.</p>
         <p class="arabic">الحركة بركة</p>
       </div>
       <form onsubmit="event.preventDefault();this.querySelector('button').innerText='Welcome to the movement';">
@@ -151,12 +151,12 @@
 <script src="/assets/nile-shell.js"></script>
 <script>
   const titles = {
-    runs:{t:"You chose: Join Local Runs.", d:"Drop your details — we'll add you to the pace-team WhatsApp and the weekly session list. Nothing spammy, just start lines."},
-    events:{t:"You chose: Join Events.", d:"Get first-line access to the next campaign cohort, marathon bib drops and chapter kickoffs."},
-    fundraise:{t:"You chose: Start Fundraising.", d:"We'll wire you up with a page (JustGiving when live) and share the pack — copy, images, sponsor-a-km links."},
+    runs:{t:"You chose: Join Local Runs.", d:"We'll add you to the training crew and the weekly session list. No spam — just start lines."},
+    events:{t:"You chose: Join Events.", d:"First access to campaign cohorts, marathon bibs, and chapter kickoffs."},
+    fundraise:{t:"You chose: Start Fundraising.", d:"We'll wire you a fundraising page (JustGiving when live) plus the pack — copy, images, sponsor-a-km links."},
     chapter:{t:"You chose: Start A Chapter.", d:"Founders call, brand kit, event playbook. Tell us your city and your first idea."},
-    ambassador:{t:"You chose: Become Ambassador.", d:"Athletes, creators, community leaders — tell us about you and the crowd around you."},
-    volunteer:{t:"You chose: Volunteer.", d:"Event-day crew, cheer squad, photography, logistics — we always need hands."}
+    ambassador:{t:"You chose: Become Ambassador.", d:"Athletes, creators and community leaders — tell us about you and the crowd around you."},
+    volunteer:{t:"You chose: Volunteer.", d:"Event crew, cheer squad, photography, logistics — we always need hands."}
   };
   document.querySelectorAll('.path').forEach(p=>p.addEventListener('click',()=>{
     document.querySelectorAll('.path').forEach(x=>x.classList.remove('active'));

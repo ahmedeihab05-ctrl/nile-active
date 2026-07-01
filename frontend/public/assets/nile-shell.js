@@ -46,6 +46,7 @@
         <div class="l">
           <a href="mailto:active@thenilefest.com" data-testid="footer-email">active@thenilefest.com</a>
           <a href="https://instagram.com/nile.active" data-testid="footer-instagram">@nile.active</a>
+          <a href="https://linktr.ee/RUNFORSUDAN2026" data-testid="footer-linktree">linktr.ee/RUNFORSUDAN2026</a>
           <a href="/press.html" data-testid="footer-press">Press</a>
           <a href="/contact.html" data-testid="footer-contact">Contact</a>
         </div>
