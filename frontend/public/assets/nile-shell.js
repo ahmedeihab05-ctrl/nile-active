@@ -8,7 +8,8 @@
 // ==================================================================
 
 (function(){
-  const LOGO = "https://customer-assets.emergentagent.com/job_layout-refinement-14/artifacts/six7ekl7_NILE%20ACTIVE%20LOGO.png";
+  const LOGO_CREAM = "/img/logo_cream_on_transparent.png";
+  const LOGO_GREEN = "/img/logo_green_on_transparent.png";
 
   const NAV_ITEMS = [
     {key:'about',      label:'About',     href:'/about.html'},
@@ -22,6 +23,7 @@
 
   function topbar(page, theme){
     const dark = theme === 'dark';
+    const logo = dark ? LOGO_CREAM : LOGO_GREEN;
     const links = NAV_ITEMS.map(n=>{
       const cls = n.key === page ? ' class="active"' : '';
       return `<a href="${n.href}"${cls} data-testid="nav-${n.key}">${n.label}</a>`;
@@ -29,7 +31,7 @@
     return `
       <header class="topbar${dark?' on-dark':''}" data-testid="topbar">
         <a class="brand" href="/nile.html" data-testid="brand-home-link" aria-label="Nile Active home">
-          <img src="${LOGO}" alt="Nile Active"/>
+          <img src="${logo}" alt="Nile Active"/>
         </a>
         <nav class="nav" aria-label="Main navigation" data-testid="main-nav">${links}</nav>
         <div class="nav-actions">
