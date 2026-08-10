@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nile Active | News</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/nile.css?v=6"/>
+<style>
+  :root{--archive:#092f1e;--archive-deep:#031d12;--paper:#f4e7c0;--paper-bright:#fff4d2;--ink:#103221;--muted:rgba(16,50,33,.67);--olive:#7e8660;--red:#d33b31;--gold:#e9bd75}
+  html{scroll-behavior:smooth;background:var(--archive-deep)}
+  body{margin:0;overflow-x:hidden;background:var(--archive-deep);color:var(--paper)}
+  button{font:inherit}
+  .news-page{overflow:hidden;background:radial-gradient(circle at 8% 44%,rgba(126,134,96,.2),transparent 28%),linear-gradient(180deg,#123b27 0%,var(--archive-deep) 56%)}
+
+  .news-hero{position:relative;isolation:isolate;max-width:none;min-height:clamp(470px,34vw,650px);display:flex;align-items:center;overflow:hidden;background:var(--olive)}
+  .news-hero img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center}
+  .news-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,29,18,.92) 0%,rgba(4,29,18,.76) 31%,rgba(4,29,18,.28) 55%,rgba(4,29,18,.04) 78%),linear-gradient(180deg,rgba(4,29,18,.08),transparent 60%,rgba(4,29,18,.32))}
+  .hero-inner{width:min(1540px,100%);margin:0 auto;padding:54px clamp(22px,5vw,86px)}
+  .hero-copy{width:min(610px,46vw)}
+  .edition-line{display:flex;align-items:center;gap:11px;margin:0 0 13px;font-size:10px;font-weight:900;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,244,210,.72)}
+  .edition-line:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(211,59,49,.16)}
+  .news-title{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(78px,10vw,148px);font-style:italic;font-weight:400;line-height:.82;letter-spacing:-.035em;text-transform:uppercase;color:var(--paper-bright)}
+  .dispatch{display:block;margin-top:14px;font-family:Amiri,serif;font-size:clamp(21px,2vw,32px);font-weight:700;line-height:1.2;color:var(--paper)}
+  .hero-summary{max-width:570px;margin:19px 0 0;font-size:clamp(13px,1.1vw,16px);font-weight:700;line-height:1.65;color:rgba(255,244,210,.84)}
+  .hero-ledger{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .hero-ledger span{padding:7px 10px;border:1px solid rgba(255,244,210,.22);border-radius:999px;background:rgba(4,29,18,.35);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,244,210,.78);backdrop-filter:blur(9px)}
+
+  .archive{position:relative;max-width:1480px;margin:0 auto;padding:clamp(48px,6vw,86px) clamp(22px,5vw,72px) clamp(70px,8vw,112px)}
+  .archive:before{content:"";position:absolute;right:-10vw;top:20rem;width:42vw;height:42vw;border-radius:50%;background:radial-gradient(circle,rgba(126,134,96,.17),transparent 68%);pointer-events:none}
+  .section-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,460px);gap:32px;align-items:end;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(244,231,192,.2)}
+  .section-kicker{margin:0 0 8px;font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#ef8d83}
+  .section-title{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(42px,5.5vw,72px);font-style:italic;font-weight:400;line-height:.92;text-transform:uppercase;color:var(--paper-bright)}
+  .section-intro{margin:0;font-size:12px;font-weight:700;line-height:1.7;color:rgba(244,231,192,.7)}
+  .section-intro strong{color:var(--paper-bright)}
+
+  .lead-grid{display:grid;grid-template-columns:minmax(310px,.8fr) minmax(440px,1.2fr);gap:16px;margin-bottom:58px}
+  .event-card{position:relative;min-height:470px;padding:28px;display:flex;flex-direction:column;border:1px solid rgba(16,50,33,.25);background:linear-gradient(145deg,#f0cb8d,#e5ad5e);color:var(--ink);overflow:hidden}
+  .event-card:after{content:"";position:absolute;width:310px;height:310px;right:-92px;bottom:-110px;border:54px solid rgba(211,59,49,.16);border-radius:50%}
+  .event-label{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:9px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:rgba(16,50,33,.65)}
+  .event-label b{color:var(--red)}
+  .date-lockup{position:relative;z-index:1;margin-top:auto;padding-top:54px}
+  .date-lockup strong{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(82px,8vw,118px);font-weight:400;line-height:.72;letter-spacing:-.03em;color:var(--ink)}
+  .date-lockup span{display:block;margin-top:14px;font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase}
+  .event-card h2{position:relative;z-index:1;max-width:560px;margin:27px 0 0;font-family:Anton,Impact,sans-serif;font-size:clamp(38px,4.4vw,62px);font-style:italic;font-weight:400;line-height:.9;text-transform:uppercase}
+  .event-card p{position:relative;z-index:1;max-width:580px;margin:15px 0 0;font-size:13px;font-weight:700;line-height:1.65;color:rgba(16,50,33,.73)}
+  .event-meta{position:relative;z-index:1;display:grid;gap:5px;margin-top:20px;padding-top:15px;border-top:1px solid rgba(16,50,33,.25);font-size:10px;font-weight:900;line-height:1.5;letter-spacing:.04em;text-transform:uppercase}
+  .pending-link{position:relative;z-index:1;display:inline-flex;width:max-content;margin-top:20px;padding:9px 12px;border:1px solid rgba(16,50,33,.3);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,50,33,.64)}
+
+  .feature-card{position:relative;display:grid;grid-template-rows:230px auto;border:1px solid rgba(244,231,192,.22);background:var(--paper);color:var(--ink);box-shadow:0 28px 70px rgba(0,0,0,.18)}
+  .feature-media{position:relative;overflow:hidden;background:#e9dbaf}
+  .feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .feature-card:hover .feature-media img{transform:scale(1.025)}
+  .feature-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(3,29,18,.35))}
+  .feature-body{padding:25px 27px 27px}
+  .story-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:8px;font-weight:900;line-height:1.45;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+  .story-meta span:last-child{color:var(--muted)}
+  .feature-body h2,.editorial-body h3{margin:14px 0 10px;font-family:Anton,Impact,sans-serif;font-style:italic;font-weight:400;line-height:.92;text-transform:uppercase;color:var(--ink)}
+  .feature-body h2{font-size:clamp(40px,4.7vw,68px)}
+  .feature-body>p,.editorial-body>p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.62;color:rgba(16,50,33,.72)}
+  blockquote{margin:18px 0 0;padding:13px 15px;border-left:3px solid var(--red);background:rgba(211,59,49,.07);font-family:Georgia,"Times New Roman",serif;font-size:13px;font-weight:700;line-height:1.55;color:var(--ink)}
+  .article-notes{margin-top:18px;border-top:1px solid rgba(16,50,33,.2)}
+  .article-notes summary{padding:15px 0 0;list-style:none;cursor:pointer;font-family:Anton,Impact,sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
+  .article-notes summary::-webkit-details-marker{display:none}
+  .article-notes summary:after{content:" +";font-size:15px}
+  .article-notes[open] summary:after{content:" −"}
+  .article-copy{display:grid;gap:13px;padding-top:15px}
+  .article-copy p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.7;color:rgba(16,50,33,.76)}
+
+  .voices{margin-bottom:60px}
+  .editorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .editorial-card{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:360px;border:1px solid rgba(244,231,192,.18);background:var(--paper);color:var(--ink)}
+  .editorial-media{min-height:100%;background:#e8dab0;overflow:hidden}
+  .editorial-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .editorial-body{padding:24px}
+  .editorial-body h3{font-size:clamp(30px,3.2vw,45px)}
+
+  .coverage-section{margin-bottom:60px}
+  .coverage-list{border-top:1px solid rgba(244,231,192,.22)}
+  .coverage-item{display:grid;grid-template-columns:160px 130px minmax(0,1fr) 36px;gap:18px;align-items:start;padding:19px 8px;border-bottom:1px solid rgba(244,231,192,.16);color:var(--paper);transition:background .18s ease,padding .18s ease}
+  a.coverage-item:hover{padding-inline:14px;background:rgba(244,231,192,.06)}
+  .coverage-outlet{font-family:Anton,Impact,sans-serif;font-size:17px;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;color:var(--paper-bright)}
+  .coverage-date{font-size:9px;font-weight:900;line-height:1.45;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,231,192,.52)}
+  .coverage-copy h3{margin:0;font-size:13px;line-height:1.45;color:var(--paper-bright)}
+  .coverage-copy p{margin:6px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:11px;line-height:1.55;color:rgba(244,231,192,.62)}
+  .external{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1;color:#ef8d83;text-align:right}
+  .coverage-item.missing{opacity:.72}
+  .coverage-item.missing .external{font-family:Archivo,sans-serif;font-size:8px;font-weight:900;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#efb3ad}
+
+  .lower-grid{display:grid;grid-template-columns:minmax(320px,.85fr) minmax(0,1.15fr);gap:16px}
+  .invite-card{position:relative;min-height:310px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(244,231,192,.24);background:linear-gradient(145deg,rgba(126,134,96,.52),rgba(9,47,30,.82));overflow:hidden}
+  .invite-card:before{content:"ن";position:absolute;right:20px;top:-25px;font-family:Amiri,serif;font-size:190px;line-height:1;color:rgba(244,231,192,.09)}
+  .invite-card p:first-of-type{margin:0 0 9px;font-size:9px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#efb3ad}
+  .invite-card h2{max-width:500px;margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(42px,5vw,68px);font-style:italic;font-weight:400;line-height:.9;text-transform:uppercase;color:var(--paper-bright)}
+  .invite-card p:last-of-type{max-width:560px;margin:14px 0 0;font-size:12px;font-weight:700;line-height:1.65;color:rgba(244,231,192,.72)}
+  .invite-card a{display:inline-flex;width:max-content;margin-top:21px;padding:11px 15px;border-radius:999px;background:var(--paper);font-family:Anton,Impact,sans-serif;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+  .pending-stack{display:grid;gap:8px}
+  .pending-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;min-height:96px;padding:17px 19px;border:1px dashed rgba(244,231,192,.2);background:rgba(244,231,192,.035)}
+  .pending-card span{font-size:8px;font-weight:900;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;color:#efb3ad}
+  .pending-card h3{margin:0;font-family:Anton,Impact,sans-serif;font-size:22px;font-weight:400;line-height:1;text-transform:uppercase;color:var(--paper-bright)}
+  .pending-card p{margin:7px 0 0;font-size:10px;font-weight:700;line-height:1.55;color:rgba(244,231,192,.58)}
+
+  @media(max-width:980px){
+    .hero-copy{width:min(560px,64vw)}
+    .lead-grid{grid-template-columns:1fr}
+    .event-card{min-height:390px}
+    .editorial-grid{grid-template-columns:1fr}
+    .lower-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:720px){
+    .news-hero{display:flex;flex-direction:column;min-height:0;background:var(--olive)}
+    .news-hero img{position:relative;order:1;inset:auto;width:100%;aspect-ratio:3294/1628;height:auto;object-fit:contain}
+    .news-hero:before{display:none}
+    .hero-inner{order:2;padding:30px 22px 38px;background:linear-gradient(180deg,var(--olive),#405a3f)}
+    .hero-copy{width:100%}
+    .news-title{font-size:76px}
+    .section-head{grid-template-columns:1fr}
+    .coverage-item{grid-template-columns:1fr auto;gap:8px 16px}
+    .coverage-outlet,.coverage-date{grid-column:1}
+    .coverage-copy{grid-column:1}
+    .external{grid-column:2;grid-row:1/4}
+    .editorial-card{grid-template-columns:1fr;min-height:0}
+    .editorial-media{height:210px}
+    .pending-card{grid-template-columns:1fr;gap:8px}
+  }
+  @media(max-width:440px){
+    .hero-ledger{display:grid;grid-template-columns:1fr}
+    .feature-body,.editorial-body,.event-card,.invite-card{padding:21px}
+    .feature-card{grid-template-rows:190px auto}
+    .date-lockup strong{font-size:80px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature-media img,.coverage-item{transition:none}}
+</style>
+</head>
+<body>
+<div data-shell="topbar" data-page="news" data-theme="dark"></div>
+
+<main class="news-page" data-testid="news-page">
+  <section class="news-hero" data-testid="news-header">
+    <img src="img/news-reading-room.png" alt="Illustration of an older man reading a newspaper while children gather nearby"/>
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <p class="edition-line">The movement, on record</p>
+        <h1 class="news-title">News.</h1>
+        <span class="dispatch">أخبار النيل · The Nile Dispatch</span>
+        <p class="hero-summary">Real campaign records, athlete voices, public coverage and the next dated gathering from Nile Active and the wider Nile Festival community.</p>
+        <div class="hero-ledger" aria-label="Archive summary">
+          <span id="article-count">Published stories</span>
+          <span id="coverage-count">Coverage files</span>
+          <span id="event-count">Upcoming events</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="archive">
+    <section aria-labelledby="lead-title">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">01 · Current file</p><h2 class="section-title" id="lead-title">Dated, verified, real.</h2></div>
+        <p class="section-intro">The archive leads with what is ready to read now: <strong>one fixed-date event</strong> and the founding campaign record. Pending stories appear later at their honest editorial weight.</p>
+      </div>
+      <div class="lead-grid" id="lead-grid"></div>
+    </section>
+
+    <section class="voices" aria-labelledby="voices-title">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">02 · Athlete voices</p><h2 class="section-title" id="voices-title">From the start line.</h2></div>
+        <p class="section-intro">Two short field notes anchored on the approved quotes already held in the Nile Active Press Kit.</p>
+      </div>
+      <div class="editorial-grid" id="editorial-grid"></div>
+    </section>
+
+    <section class="coverage-section" aria-labelledby="coverage-title">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">03 · Press archive</p><h2 class="section-title" id="coverage-title">The story travelled.</h2></div>
+        <p class="section-intro">Original links open at the source. Rows still missing a source are marked clearly instead of being linked to an unverified destination.</p>
+      </div>
+      <div class="coverage-list" id="coverage-list"></div>
+    </section>
+
+    <section aria-labelledby="community-title">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">04 · Community desk</p><h2 class="section-title" id="community-title">What comes next.</h2></div>
+        <p class="section-intro">One genuine invitation for community submissions, followed by quieter production notes for stories awaiting real source material.</p>
+      </div>
+      <div class="lower-grid"><div id="invite-slot"></div><div class="pending-stack" id="pending-list"></div></div>
+    </section>
+  </div>
+</main>
+
+<div data-shell="footer" data-theme="dark"></div>
+<script src="assets/news-collection.js"></script>
+<script src="assets/nile-shell.js"></script>
+<script>
+(function(){
+  const entries=window.NILE_NEWS_ENTRIES||[];
+  const escapeHTML=value=>String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+  const paragraphs=entry=>(entry.body||[]).map(text=>`<p>${escapeHTML(text)}</p>`).join('');
+
+  function articleDetails(entry){
+    return `<details class="article-notes"><summary>Read full field note</summary><div class="article-copy">${paragraphs(entry)}</div></details>`;
+  }
+
+  function eventCard(entry){
+    const parts=entry.date.split(' ');
+    return `<article class="event-card reveal in" id="${entry.id}" data-testid="news-event-khartoum">
+      <div class="event-label"><span>Upcoming screening</span><b>Fixed date</b></div>
+      <div class="date-lockup"><strong>${escapeHTML(parts[0])}</strong><span>${escapeHTML(parts.slice(1).join(' '))}</span></div>
+      <h2>${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.summary)}</p>
+      <div class="event-meta"><span>${escapeHTML(entry.venue)}</span><span>${escapeHTML(entry.partners)}</span></div>
+      <span class="pending-link">RSVP link pending</span>
+    </article>`;
+  }
+
+  function featureCard(entry){
+    return `<article class="feature-card reveal in" id="${entry.id}" data-testid="news-feature-debut">
+      <div class="feature-media"><img src="${entry.image}" alt="${escapeHTML(entry.imageAlt)}"/></div>
+      <div class="feature-body"><div class="story-meta"><span>${escapeHTML(entry.role)}</span><span>${escapeHTML(entry.date)} · ${escapeHTML(entry.readTime)}</span></div>
+      <h2>${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.summary)}</p><blockquote>“${escapeHTML(entry.quote)}”</blockquote>${articleDetails(entry)}</div>
+    </article>`;
+  }
+
+  function editorialCard(entry){
+    return `<article class="editorial-card reveal in" id="${entry.id}"><div class="editorial-media"><img src="${entry.image}" alt="${escapeHTML(entry.imageAlt)}"/></div>
+      <div class="editorial-body"><div class="story-meta"><span>${escapeHTML(entry.byline)}</span><span>${escapeHTML(entry.readTime)}</span></div>
+      <h3>${escapeHTML(entry.title)}</h3><p>${escapeHTML(entry.summary)}</p><blockquote>“${escapeHTML(entry.quote)}”</blockquote>${articleDetails(entry)}</div></article>`;
+  }
+
+  function coverageRow(entry){
+    const body=`<span class="coverage-outlet">${escapeHTML(entry.outlet)}</span><span class="coverage-date">${escapeHTML(entry.date)}</span><div class="coverage-copy"><h3>${escapeHTML(entry.title)}</h3><p>${escapeHTML(entry.summary)}</p></div>`;
+    if(entry.url) return `<a class="coverage-item reveal in" href="${entry.url}" target="_blank" rel="noopener noreferrer">${body}<span class="external" aria-hidden="true">↗</span></a>`;
+    return `<div class="coverage-item missing reveal in">${body}<span class="external">Source<br/>needed</span></div>`;
+  }
+
+  function inviteCard(entry){
+    return `<article class="invite-card reveal in"><p>Community submissions</p><h2>${escapeHTML(entry.title)}</h2><p>${escapeHTML(entry.summary)}</p><a href="${entry.actionHref}">${escapeHTML(entry.actionLabel)}</a></article>`;
+  }
+
+  function pendingCard(entry){
+    return `<article class="pending-card reveal in"><span>${escapeHTML(entry.status)}</span><div><h3>${escapeHTML(entry.title)}</h3><p>${escapeHTML(entry.summary)}</p></div></article>`;
+  }
+
+  const articles=entries.filter(entry=>entry.type==='article');
+  const events=entries.filter(entry=>entry.type==='event');
+  const coverage=entries.filter(entry=>entry.type==='coverage');
+  const invite=entries.find(entry=>entry.type==='invite');
+  const pending=entries.filter(entry=>entry.type==='pending');
+  const debut=articles.find(entry=>entry.id==='run-for-sudan-debut');
+  const voices=articles.filter(entry=>entry.id!=='run-for-sudan-debut');
+
+  document.getElementById('lead-grid').innerHTML=eventCard(events[0])+featureCard(debut);
+  document.getElementById('editorial-grid').innerHTML=voices.map(editorialCard).join('');
+  document.getElementById('coverage-list').innerHTML=coverage.map(coverageRow).join('');
+  document.getElementById('invite-slot').innerHTML=inviteCard(invite);
+  document.getElementById('pending-list').innerHTML=pending.map(pendingCard).join('');
+  document.getElementById('article-count').textContent=articles.length+' published stories';
+  document.getElementById('coverage-count').textContent=coverage.length+' coverage files';
+  document.getElementById('event-count').textContent=events.length+' upcoming event';
+})();
+</script>
+</body>
+</html>
