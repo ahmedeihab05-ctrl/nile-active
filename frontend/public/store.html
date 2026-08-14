@@ -1,206 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Nile Active — Store</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/nile.css"/>
-<style>
-  body{background:var(--cream);color:var(--green-deep)}
-  .art{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      linear-gradient(180deg, rgba(246,232,189,1) 0%, rgba(246,232,189,.9) 100%),
-      radial-gradient(50% 60% at 92% 25%, rgba(217,52,43,0.14) 0%, rgba(246,232,189,0) 60%)}
-  .store-side-art{position:fixed;right:0;top:84px;bottom:0;width:34%;z-index:0;pointer-events:none;
-    background:url("/img/nilefest_stripes.jpg") right center/cover no-repeat;
-    -webkit-mask-image:linear-gradient(90deg, transparent 0%, black 40%);
-    mask-image:linear-gradient(90deg, transparent 0%, black 40%);
-    opacity:.42}
-
-  .banner{margin-top:20px;padding:22px 26px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(100deg,var(--green-deep),var(--green));color:var(--cream);border:1px solid rgba(5,59,34,.24);box-shadow:0 24px 60px rgba(5,59,34,.18)}
-  .banner .k{font-family:Anton,Impact,sans-serif;font-style:italic;letter-spacing:.02em;font-size:22px;text-transform:uppercase}
-  .banner p{margin:4px 0 0;font-size:14px;color:rgba(246,232,189,.82)}
-  .banner .pill{background:rgba(3,25,15,.5);border-color:rgba(246,232,189,.28);color:var(--cream)}
-
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-  .prod{border-radius:22px;overflow:hidden;background:rgba(255,241,201,.96);border:1px solid rgba(5,59,34,.14);transition:transform .3s ease, box-shadow .3s ease;display:flex;flex-direction:column}
-  .prod:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(5,59,34,.16)}
-  .prod .art-panel{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-  .prod .art-panel .obj{font-family:Anton,Impact,sans-serif;font-style:italic;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.4)}
-  .prod .art-panel .badge{position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:99px;font-family:Anton,Impact,sans-serif;letter-spacing:.16em;font-size:11px;text-transform:uppercase;background:var(--red);color:#fff}
-  .prod .art-panel .badge.soon{background:rgba(5,59,34,.75);color:var(--cream)}
-  .prod .body{padding:18px 20px 22px}
-  .prod .cat{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(5,59,34,.55);font-weight:800}
-  .prod h3{margin:6px 0 8px;font-family:Anton,Impact,sans-serif;font-style:italic;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--green-deep);line-height:1}
-  .prod .price{font-family:Anton,Impact,sans-serif;font-style:italic;color:var(--green-deep);font-size:20px;letter-spacing:.02em}
-  .prod .price s{color:rgba(5,59,34,.45)}
-  .prod .swatches{display:flex;gap:6px;margin:10px 0 14px}
-  .prod .sw{width:20px;height:20px;border-radius:99px;border:2px solid rgba(5,59,34,.22);cursor:pointer;transition:transform .2s}
-  .prod .sw:hover{transform:scale(1.15)}
-  .prod .sw.green{background:var(--green-deep)}
-  .prod .sw.cream{background:var(--cream)}
-  .prod .sw.red{background:var(--red)}
-  .prod .sw.ink{background:var(--ink)}
-  .prod .foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .prod .add{flex:1;height:44px;border-radius:99px;background:var(--green-deep);color:var(--cream);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:13px;text-transform:uppercase;border:none;cursor:pointer;transition:transform .2s, background .2s}
-  .prod .add:hover{transform:translateY(-1px);background:var(--green)}
-  .prod .add.disabled{background:rgba(5,59,34,.15);color:rgba(5,59,34,.6);cursor:not-allowed}
-  .prod .heart{width:44px;height:44px;border-radius:99px;border:1.5px solid rgba(5,59,34,.24);display:flex;align-items:center;justify-content:center;background:transparent;color:var(--green-deep);cursor:pointer;transition:background .2s}
-  .prod .heart:hover{background:rgba(5,59,34,.06)}
-
-  /* mock product visuals */
-  .obj-tee{width:60%;height:65%;background:var(--green-deep);border-radius:20px 20px 40px 40px / 8px 8px 40px 40px;position:relative}
-  .obj-tee:before,.obj-tee:after{content:"";position:absolute;top:-4px;width:32%;height:22%;background:var(--green-deep);border-radius:20px 20px 0 0}
-  .obj-tee:before{left:-14%;transform:rotate(-12deg)}
-  .obj-tee:after{right:-14%;transform:rotate(12deg)}
-  .obj-tote{width:56%;height:60%;background:var(--cream-soft);border:2px solid var(--green-deep);border-radius:0 0 8px 8px;position:relative}
-  .obj-tote:before,.obj-tote:after{content:"";position:absolute;top:-32%;width:8px;height:36%;border:2px solid var(--green-deep);border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
-  .obj-tote:before{left:22%}.obj-tote:after{right:22%}
-  .obj-cap{width:60%;height:40%;background:var(--green-deep);border-radius:50% 50% 8px 8px / 100% 100% 8px 8px;position:relative}
-  .obj-cap:after{content:"";position:absolute;bottom:-10px;left:-14%;width:130%;height:22px;background:var(--green-deep);border-radius:0 0 40% 40%/0 0 100% 100%}
-
-  @media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:720px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6E8BD">
+  <meta name="description" content="Nile Active Collection 001 — a living digital fashion issue built for movement and inspired by place.">
+  <title>Nile Active — Collection / Issue 001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/store-issue-001.css">
 </head>
 <body>
-<div class="art"></div>
-<div class="store-side-art"></div>
-<div class="grain"></div>
+  <a class="skip-link" href="#issue">Skip to the issue</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
-<div data-shell="topbar" data-page="store" data-theme="light"></div>
+  <header class="issue-header" data-testid="store-masthead">
+    <a class="issue-brand" href="#cover" aria-label="Nile Active Collection 001 cover">
+      <img src="/img/logo_green_on_transparent.png" alt="Nile Active" width="1732" height="853">
+      <span>Issue 001</span>
+    </a>
+    <button class="contents-toggle" type="button" aria-expanded="false" aria-controls="issue-navigation">Contents</button>
+    <nav class="issue-nav" id="issue-navigation" aria-label="Issue navigation">
+      <a href="#contents">Contents</a>
+      <a href="#shell">Collection</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#run-for-sudan">Run for Sudan</a>
+      <a href="#project-002">Projects</a>
+      <a href="#archive">Archive</a>
+      <a class="nav-signal" href="#pre-order">Pre-order</a>
+    </nav>
+    <a class="exit-link" href="/nile.html">Exit store ↗</a>
+  </header>
 
-<main data-testid="store-page">
-  <section class="hero-wrap" data-testid="store-hero">
-    <p class="eyebrow reveal" style="color:rgba(5,59,34,.7)"><span class="dot"></span> Wear It · Support Sudan</p>
-    <h1 class="h1 reveal" style="color:var(--green-deep)" data-testid="store-title">Store.</h1>
-    <p class="lede reveal" style="color:rgba(5,59,34,.82)">
-      Every piece is a small campaign. 100% of profit routes to Sudan via Sadagaat &amp; Ethar. Shopify soon.
-    </p>
-    <div class="banner reveal">
-      <div>
-        <div class="k">100% of profit · to Sudan</div>
-        <p>Each tee, cap and tote covers roughly one family food pack through our delivery partners.</p>
+  <main id="issue" data-testid="store-page">
+    <section class="cover" id="cover" aria-labelledby="cover-title" data-testid="store-hero">
+      <div class="cover-folio"><span>Collection / 001</span><span>2026</span></div>
+      <div class="cover-title-wrap">
+        <p class="micro red-mark reveal">Nile Active presents</p>
+        <h1 id="cover-title" class="cover-title reveal" data-testid="store-title"><span>Nile</span><span>Active</span></h1>
+        <p class="cover-deck reveal">Built for movement.<br>Inspired by place.</p>
       </div>
-      <span class="pill on-dark">Placeholder pricing · Shopify soon</span>
+      <figure class="cover-figure reveal-image">
+        <img src="/img/store/issue-001/shell-model.png" alt="Model viewed from behind wearing the forest and cream Nile Active shell" width="1254" height="1254" fetchpriority="high">
+      </figure>
+      <a class="cover-enter" href="#contents"><span>Enter issue</span><span aria-hidden="true">↓</span></a>
+      <p class="cover-note">A study in garments, movement<br>and the archive being made now.</p>
+    </section>
+
+    <section class="contents-section paper-section" id="contents" aria-labelledby="contents-title">
+      <div class="section-folio">001 / Contents</div>
+      <div class="contents-intro reveal">
+        <p class="kicker">Nile Active / Issue 001</p>
+        <h2 id="contents-title">Contents</h2>
+        <p>This is not a catalogue with an editorial layer. This is the first issue. The garments live inside it.</p>
+      </div>
+      <ol class="contents-list reveal">
+        <li><a href="#shell"><span>001</span><strong>Shell System</strong><small>System 01 / Nylon</small></a></li>
+        <li><a href="#cotton"><span>011</span><strong>Cotton System</strong><small>System 01 / Cotton</small></a></li>
+        <li><a href="#club-polo"><span>019</span><strong>The Club Shirt</strong><small>Club Polo / 001</small></a></li>
+        <li><a href="#graphic-studies"><span>027</span><strong>Graphic Studies</strong><small>Birds / Inserts</small></a></li>
+        <li><a href="#atelier"><span>035</span><strong>Atelier Notes</strong><small>Development drawings</small></a></li>
+        <li><a href="#type-specimen"><span>043</span><strong>Movement Is Blessing</strong><small>Arabic type specimen</small></a></li>
+        <li><a href="#run-for-sudan"><span>053</span><strong>Run for Sudan</strong><small>Documentary archive</small></a></li>
+        <li><a href="#project-002"><span>061</span><strong>Project 002</strong><small>Hydration system</small></a></li>
+        <li><a href="#archive"><span>071</span><strong>Colour Archive</strong><small>Studies / objects</small></a></li>
+        <li><a href="#colophon"><span>079</span><strong>Colophon</strong><small>End of issue</small></a></li>
+      </ol>
+    </section>
+
+    <section class="fashion-spread shell-fashion ink-section" id="shell" aria-labelledby="shell-title">
+      <div class="section-folio light">011 / System 01</div>
+      <div class="fashion-copy reveal">
+        <p class="kicker">System 01 / Nylon</p>
+        <h2 id="shell-title">Shell</h2>
+        <p class="fashion-line">One line drawn<br>through motion.</p>
+      </div>
+      <figure class="fashion-model shell-model reveal-image">
+        <img src="/img/store/issue-001/shell-model.png" alt="Rear view of the forest shell with cream curved panels and Nile Active wordmark" width="1254" height="1254" loading="lazy">
+        <figcaption>Fig. 001 — Rear identity / forest and cream</figcaption>
+      </figure>
+      <p class="margin-note">The collection begins with a curve: across the back, around the body, through the system.</p>
+    </section>
+
+    <section class="technical-spread paper-section" aria-labelledby="shell-technical-title">
+      <div class="section-folio">013 / Construction</div>
+      <header class="technical-heading reveal">
+        <p class="kicker">Claim → explanation → proof</p>
+        <h2 id="shell-technical-title">A shell,<br>then a system.</h2>
+        <p>Forest. Cream. A restrained red signal. The same visual logic moves from outer layer to cotton.</p>
+      </header>
+      <figure class="product-plate shell-plate reveal-image">
+        <img src="/img/store/issue-001/shell-system.png" alt="Front and back product views with hood and trouser studies from the Shell System" width="1254" height="1254" loading="lazy">
+        <figcaption>Product plate / Shell System / forest–cream</figcaption>
+      </figure>
+      <ol class="annotation-list reveal" aria-label="Visible construction notes">
+        <li><span>01</span><strong>Hood construction</strong><small>Contrast centre panel</small></li>
+        <li><span>02</span><strong>Curved side panel</strong><small>Repeated across the system</small></li>
+        <li><span>03</span><strong>Rear identity</strong><small>Approved Nile Active artwork</small></li>
+        <li><span>04</span><strong>Forest / cream</strong><small>Red used as signal</small></li>
+      </ol>
+      <div class="technical-footnote">All descriptions refer only to details visible in the supplied development imagery. Material specification / price / production timing — TBA.</div>
+    </section>
+
+    <section class="fashion-spread cotton-fashion paper-section" id="cotton" aria-labelledby="cotton-title">
+      <div class="section-folio">019 / System 01</div>
+      <figure class="fashion-model cotton-model reveal-image">
+        <img src="/img/store/issue-001/panel-tee-model.png" alt="Model wearing the forest panel tee with cream curved inserts and red piping" width="1024" height="1536" loading="lazy">
+        <figcaption>System 01 translated into cotton.</figcaption>
+      </figure>
+      <div class="fashion-copy reveal">
+        <p class="kicker">System 01 / Cotton</p>
+        <h2 id="cotton-title">Same curve.<br>Different weight.</h2>
+        <p>The panel tee carries the shell language without pretending to be the shell.</p>
+      </div>
+      <div class="cotton-system-key" aria-label="System relationship">
+        <span>Shell / Nylon</span><i aria-hidden="true"></i><span>Panel Tee / Cotton</span>
+      </div>
+    </section>
+
+    <section class="garment-evidence ink-section" aria-labelledby="panel-evidence-title">
+      <div class="section-folio light">021 / Product evidence</div>
+      <header class="evidence-heading reveal">
+        <p class="kicker">Canonical study</p>
+        <h2 id="panel-evidence-title">Forest first.</h2>
+      </header>
+      <figure class="garment-figure garment-front reveal-image">
+        <img src="/img/store/issue-001/panel-tee-forest-front.png" alt="Front view of the forest panel tee" width="730" height="576" loading="lazy">
+        <figcaption>Fig. 011 / Forest / Front</figcaption>
+      </figure>
+      <figure class="garment-figure garment-back reveal-image">
+        <img src="/img/store/issue-001/panel-tee-forest-back.png" alt="Back view of the forest panel tee" width="662" height="539" loading="lazy">
+        <figcaption>Fig. 012 / Forest / Back</figcaption>
+      </figure>
+      <figure class="alternate-study reveal-image">
+        <img src="/img/store/issue-001/panel-tee-cream-front.png" alt="Front view of the cream alternate panel tee" width="776" height="593" loading="lazy">
+        <img src="/img/store/issue-001/panel-tee-cream-back.png" alt="Back view of the cream alternate panel tee" width="678" height="565" loading="lazy">
+        <figcaption>Alternate study / Cream / Front–back</figcaption>
+      </figure>
+    </section>
+
+    <section class="club-fashion paper-section" id="club-polo" aria-labelledby="club-title">
+      <div class="section-folio">027 / Club Polo</div>
+      <div class="club-type reveal">
+        <p class="kicker">Club Polo / 001</p>
+        <h2 id="club-title">The<br>Club<br>Shirt</h2>
+      </div>
+      <figure class="club-model reveal-image">
+        <img src="/img/store/issue-001/club-polo-model.png" alt="Model wearing the oversized cream and forest striped Club Polo" width="1024" height="1536" loading="lazy">
+        <figcaption>Horizontal field / cream collar / approved chest mark</figcaption>
+      </figure>
+      <p class="club-quote reveal">A running club shirt with the confidence of a fashion object.</p>
+    </section>
+
+    <section class="polo-plates paper-section" aria-labelledby="polo-plates-title">
+      <div class="section-folio">031 / Front–back</div>
+      <h2 class="visually-hidden" id="polo-plates-title">Club Polo product plates</h2>
+      <figure class="polo-plate front reveal-image">
+        <span class="plate-number">01</span>
+        <img src="/img/store/issue-001/club-polo-front.png" alt="Corrected front view of the striped Club Polo" width="1254" height="1254" loading="lazy">
+        <figcaption>Front / approved chest mark / short placket</figcaption>
+      </figure>
+      <figure class="polo-plate back reveal-image">
+        <span class="plate-number">02</span>
+        <img src="/img/store/issue-001/club-polo-back.png" alt="Corrected back view of the striped Club Polo with secretary-bird graphic" width="1254" height="1254" loading="lazy">
+        <figcaption>Back / experimental secretary-bird study</figcaption>
+      </figure>
+      <p class="polo-note">The reverse is not a footnote.</p>
+    </section>
+
+    <section class="bird-interstitial ink-section" aria-labelledby="bird-title">
+      <div class="section-folio light">035 / Birds</div>
+      <h2 id="bird-title" class="visually-hidden">Secretary bird graphic study</h2>
+      <img class="bird-crop bird-top" src="/img/store/issue-001/secretary-bird-top.png" alt="" width="730" height="582" loading="lazy">
+      <img class="bird-crop bird-bottom" src="/img/store/issue-001/secretary-bird-bottom.png" alt="" width="860" height="633" loading="lazy">
+      <div class="bird-caption reveal">
+        <p class="kicker">Graphic Study 01</p>
+        <p id="graphic-studies">Secretary birds.<br>Line, flight, repetition.</p>
+      </div>
+    </section>
+
+    <section class="graphic-inserts paper-section" aria-labelledby="graphic-title">
+      <div class="section-folio">037 / Inserts</div>
+      <header class="inserts-heading reveal">
+        <p class="kicker">Three inserts / three jobs</p>
+        <h2 id="graphic-title">Not a product grid.</h2>
+        <p>Garments as printed matter. Front, reverse, message.</p>
+      </header>
+      <figure class="insert insert-bird reveal-image">
+        <span>Insert 001</span>
+        <img src="/img/store/issue-001/secretary-bird-tee.png" alt="Cream tee shown front and back with a secretary-bird composition" width="1254" height="1254" loading="lazy">
+        <figcaption>Birds / 001</figcaption>
+      </figure>
+      <figure class="insert insert-arabic reveal-image">
+        <span>Insert 002</span>
+        <img src="/img/store/issue-001/arabic-graphic-tee.png" alt="Cream graphic tee shown front and back with original supplied Arabic artwork" width="1254" height="1254" loading="lazy">
+        <figcaption>Arabic graphic study / supplied artwork</figcaption>
+      </figure>
+      <figure class="insert insert-flyer reveal-image">
+        <span>Insert 003</span>
+        <img src="/img/store/issue-001/nile-flyer-tee.png" alt="Forest Nile Flyer tee shown front and back with secretary-bird artwork" width="1254" height="1254" loading="lazy">
+        <figcaption>Nile Flyer / green</figcaption>
+      </figure>
+    </section>
+
+    <section class="atelier-section paper-section" id="atelier" aria-labelledby="atelier-title">
+      <div class="section-folio">043 / Atelier</div>
+      <header class="atelier-heading reveal">
+        <p class="kicker">Nile Active / Atelier</p>
+        <h2 id="atelier-title">Notes from<br>the page.</h2>
+        <p>The rough line stays rough. Development is part of the finished story.</p>
+      </header>
+      <figure class="sketch-board reveal-image">
+        <img src="/img/store/issue-001/sketch-board.png" alt="Raw garment development board with olive and forest oversized shell and trouser studies" width="544" height="699" loading="lazy">
+        <figcaption>Study 04 / movement and volume / development drawing</figcaption>
+      </figure>
+      <figure class="sketch-single sketch-olive reveal-image">
+        <img src="/img/store/issue-001/sketch-olive.png" alt="Hand-drawn olive oversized shell and trouser study" width="251" height="651" loading="lazy">
+      </figure>
+      <figure class="sketch-single sketch-forest reveal-image">
+        <img src="/img/store/issue-001/sketch-forest.png" alt="Hand-drawn forest oversized shell and trouser study" width="272" height="699" loading="lazy">
+      </figure>
+      <div class="atelier-notes" aria-label="Atelier annotations">
+        <span>01 / Hood study</span><span>02 / Side volume</span><span>03 / Bird mark</span><span>04 / Unreleased</span>
+      </div>
+    </section>
+
+    <section class="calligraphy-interstitial ink-section" aria-labelledby="movement-title">
+      <div class="section-folio light">047 / الحركة بركة</div>
+      <img src="/img/store/issue-001/calligraphy-dense.png" alt="Commissioned Arabic calligraphy artwork for الحركة بركة" width="609" height="501" loading="lazy">
+      <div class="calligraphy-translation reveal">
+        <p id="movement-title" lang="ar" dir="rtl">الحركة بركة</p>
+        <p>Movement is blessing.</p>
+      </div>
+    </section>
+
+    <section class="type-specimen paper-section" id="type-specimen" aria-labelledby="specimen-title">
+      <div class="section-folio">049 / Type specimen</div>
+      <header class="specimen-heading reveal">
+        <p class="kicker">One phrase / multiple voices</p>
+        <h2 id="specimen-title">A language<br>in motion.</h2>
+        <p>The commissioned artwork is held intact. Each composition gets a distinct job.</p>
+      </header>
+      <figure class="specimen specimen-striped reveal-image">
+        <img src="/img/store/issue-001/calligraphy-striped.png" alt="Geometric striped Arabic calligraphy composition" width="676" height="485" loading="lazy">
+        <figcaption>Specimen A / geometric block</figcaption>
+      </figure>
+      <figure class="specimen specimen-sunburst reveal-image">
+        <img src="/img/store/issue-001/calligraphy-sunburst.png" alt="Geometric Arabic calligraphy composition with sunburst details" width="756" height="518" loading="lazy">
+        <figcaption>Specimen B / signal</figcaption>
+      </figure>
+      <figure class="specimen specimen-pixel reveal-image">
+        <img src="/img/store/issue-001/calligraphy-pixel.png" alt="Pixel-form Arabic calligraphy composition" width="573" height="453" loading="lazy">
+        <figcaption>Specimen C / bitmap bridge</figcaption>
+      </figure>
+      <figure class="specimen specimen-line reveal-image">
+        <img src="/img/store/issue-001/calligraphy-linework.png" alt="Flowing linear Arabic calligraphy composition" width="717" height="320" loading="lazy">
+        <figcaption>Specimen D / signature</figcaption>
+      </figure>
+    </section>
+
+    <section class="documentary-section ink-section" id="run-for-sudan" aria-labelledby="rfs-title">
+      <div class="section-folio light">053 / Run for Sudan</div>
+      <header class="documentary-heading reveal">
+        <p class="kicker">Documentary anchor</p>
+        <h2 id="rfs-title">Before<br>Collection 001,<br>there was a run.</h2>
+      </header>
+      <figure class="documentary-photo photo-mahamed reveal-image">
+        <img src="/img/store/issue-001/mahamed-mahamed.png" alt="Mahamed Mahamed holding the green Run for Sudan event tee" width="1024" height="1536" loading="lazy">
+        <figcaption>Mahamed Mahamed / Run for Sudan archive</figcaption>
+      </figure>
+      <figure class="documentary-photo photo-koumi reveal-image">
+        <img src="/img/store/issue-001/koumi-runner.png" alt="Koumi running in the green Run for Sudan event tee" width="471" height="529" loading="lazy">
+        <figcaption>Koumi / in motion</figcaption>
+      </figure>
+      <figure class="documentary-photo photo-local reveal-image">
+        <img src="/img/store/issue-001/local-athlete-finish.png" alt="Local athlete racing in the green Run for Sudan event tee" width="2048" height="1366" loading="lazy">
+        <figcaption>Local athlete / finish-line study</figcaption>
+      </figure>
+      <p class="documentary-copy reveal">Real people. Real movement. The collection did not begin as a fictional brand myth.</p>
+    </section>
+
+    <section class="archive-object paper-section" aria-labelledby="event-tee-title">
+      <div class="section-folio">057 / Archive object</div>
+      <div class="archive-object-copy reveal">
+        <p class="kicker">Run for Sudan / Event tee</p>
+        <h2 id="event-tee-title">An artefact<br>of movement.</h2>
+        <p>The genuine event shirt remains inside the documentary image. Partner and sponsor marks stay untouched.</p>
+      </div>
+      <figure class="event-tee-crop reveal-image">
+        <img src="/img/store/issue-001/mahamed-mahamed.png" alt="Detail of the genuine green Run for Sudan tee held by Mahamed Mahamed" width="1024" height="1536" loading="lazy">
+        <figcaption>Archive object / Run for Sudan / Original photograph</figcaption>
+      </figure>
+      <div class="archive-stamp">Archive<br>Object<br>RFS–001</div>
+    </section>
+
+    <section class="prototype-section ink-section" id="project-002" aria-labelledby="prototype-title">
+      <div class="section-folio light">061 / Project 002</div>
+      <header class="prototype-heading reveal">
+        <p class="kicker">Project 002 / Hydration system</p>
+        <h2 id="prototype-title">The next<br>system is<br>already moving.</h2>
+        <p>Front. Back. Field logic. In development.</p>
+      </header>
+      <figure class="prototype-plate reveal-image">
+        <img src="/img/store/issue-001/hydration-vest.png" alt="Front and back views of the forest hydration vest development sample" width="1254" height="1254" loading="lazy">
+        <figcaption>Development sample / Front–back / Status: in development</figcaption>
+      </figure>
+      <ol class="prototype-status">
+        <li><span>Object</span><strong>Hydration system</strong></li>
+        <li><span>Status</span><strong>In development</strong></li>
+        <li><span>Release</span><strong>Not yet released</strong></li>
+      </ol>
+    </section>
+
+    <section class="objects-section paper-section" aria-labelledby="objects-title">
+      <div class="section-folio">065 / Supporting objects</div>
+      <h2 id="objects-title" class="visually-hidden">Supporting running objects</h2>
+      <figure class="object-plate cap-object reveal-image">
+        <img src="/img/store/issue-001/running-cap.png" alt="Forest technical running cap with reflective side detail" width="1254" height="1254" loading="lazy">
+        <figcaption>Object 01 / Running cap</figcaption>
+      </figure>
+      <p class="object-statement reveal">Objects<br>for the field.</p>
+      <figure class="object-plate belt-object reveal-image">
+        <img src="/img/store/issue-001/running-belt.png" alt="Forest running belt with red hardware detail" width="1254" height="1254" loading="lazy">
+        <figcaption>Object 02 / Running belt</figcaption>
+      </figure>
+    </section>
+
+    <section class="archive-section paper-section" id="archive" aria-labelledby="archive-title">
+      <div class="section-folio">071 / Colour archive</div>
+      <header class="archive-heading reveal">
+        <p class="kicker">The archive is being made now</p>
+        <h2 id="archive-title">Studies,<br>not history.</h2>
+        <p>Unreleased work is shown for what it is: development, variation, possibility.</p>
+      </header>
+      <div class="archive-ledger" role="list" aria-label="Development archive">
+        <article role="listitem"><span>CW–SD–01</span><strong>Forest shell system</strong><small>Collection study</small></article>
+        <article role="listitem"><span>CW–SD–02</span><strong>Cream panel alternate</strong><small>Colour study</small></article>
+        <article role="listitem"><span>DW–04</span><strong>Olive volume study</strong><small>Development only</small></article>
+        <article role="listitem"><span>PR–002</span><strong>Hydration system</strong><small>In development</small></article>
+      </div>
+      <figure class="archive-image archive-shell reveal-image">
+        <img src="/img/store/issue-001/shell-system.png" alt="Shell System contact-sheet study" width="1254" height="1254" loading="lazy">
+        <figcaption>CW–SD–01 / Collection study</figcaption>
+      </figure>
+      <figure class="archive-image archive-olive reveal-image">
+        <img src="/img/store/issue-001/sketch-olive.png" alt="Olive development sketch" width="251" height="651" loading="lazy">
+        <figcaption>DW–04 / Development only</figcaption>
+      </figure>
+      <figure class="archive-mark reveal-image">
+        <img src="/img/store/issue-001/calligraphy-block.png" alt="Commissioned geometric Arabic calligraphy mark" width="577" height="617" loading="lazy">
+        <figcaption>Archive stamp / supplied artwork</figcaption>
+      </figure>
+    </section>
+
+    <section class="preorder-section ink-section" id="pre-order" aria-labelledby="preorder-title">
+      <div class="section-folio light">075 / Production run 001</div>
+      <header class="preorder-heading reveal">
+        <p class="kicker">Collection 001 / Pre-order</p>
+        <h2 id="preorder-title">An order form<br>for a collection<br>still becoming.</h2>
+      </header>
+      <div class="order-form reveal" aria-label="Collection 001 preorder status">
+        <div class="order-form-title"><span>Nile Active</span><strong>Production Run 001</strong></div>
+        <dl>
+          <div><dt>Collection</dt><dd>001</dd></div>
+          <div><dt>Order window</dt><dd>Opening soon</dd></div>
+          <div><dt>Price</dt><dd>TBA</dd></div>
+          <div><dt>Current status</dt><dd><i></i> Editorial preview</dd></div>
+        </dl>
+        <p>This visual order form does not take payment. Collection and production information will be published when confirmed.</p>
+        <a href="https://instagram.com/nile.active">Follow production notes →</a>
+      </div>
+      <img class="preorder-bird" src="/img/store/issue-001/secretary-birds-pair.png" alt="" width="957" height="1055" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="colophon paper-section" id="colophon" aria-labelledby="colophon-title">
+    <div class="section-folio">079 / Colophon</div>
+    <div class="colophon-brand">
+      <img src="/img/logo_green_on_transparent.png" alt="Nile Active" width="1732" height="853" loading="lazy">
+      <p>Collection / Issue 001</p>
     </div>
-  </section>
-
-  <section data-testid="products">
-    <p class="sec-kick reveal">Drop 01 · Founding Merch</p>
-    <h2 class="sec-title reveal">The uniform of the movement.</h2>
-    <div class="grid">
-      <div class="prod reveal" data-testid="prod-tee">
-        <div class="art-panel" style="background:linear-gradient(160deg,var(--cream-soft),var(--cream))">
-          <div class="badge">Bestseller</div>
-          <div class="obj obj-tee" aria-hidden="true"></div>
-        </div>
-        <div class="body">
-          <div class="cat">Apparel · Unisex</div>
-          <h3>Nile Active Tee</h3>
-          <div class="price">£24 <s>£28</s></div>
-          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span><span class="sw ink"></span></div>
-          <div class="foot">
-            <button class="add" data-testid="add-tee">Add to bag</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
-      <div class="prod reveal" data-testid="prod-tote">
-        <div class="art-panel" style="background:linear-gradient(160deg,#F4B7B3,var(--cream))">
-          <div class="badge">New</div>
-          <div class="obj obj-tote" aria-hidden="true"></div>
-        </div>
-        <div class="body">
-          <div class="cat">Everyday · Canvas</div>
-          <h3>Movement Tote</h3>
-          <div class="price">£16</div>
-          <div class="swatches"><span class="sw cream"></span><span class="sw green"></span></div>
-          <div class="foot">
-            <button class="add" data-testid="add-tote">Add to bag</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
-      <div class="prod reveal" data-testid="prod-cap">
-        <div class="art-panel" style="background:linear-gradient(160deg,var(--green-poster),var(--green-deep))">
-          <div class="obj obj-cap" aria-hidden="true"></div>
-        </div>
-        <div class="body">
-          <div class="cat">Headwear · 6-panel</div>
-          <h3>Nile Cap</h3>
-          <div class="price">£22</div>
-          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span><span class="sw red"></span></div>
-          <div class="foot">
-            <button class="add" data-testid="add-cap">Add to bag</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
-      <div class="prod reveal" data-testid="prod-hoodie">
-        <div class="art-panel" style="background:linear-gradient(160deg,var(--cream),#e9d59e)">
-          <div class="badge soon">Coming soon</div>
-          <div class="obj" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:60px;color:rgba(5,59,34,.2);letter-spacing:-.02em;text-transform:uppercase">Hoodie</div>
-        </div>
-        <div class="body">
-          <div class="cat">Apparel · Heavyweight</div>
-          <h3>Movement Hoodie</h3>
-          <div class="price">£58</div>
-          <div class="swatches"><span class="sw green"></span><span class="sw ink"></span><span class="sw cream"></span></div>
-          <div class="foot">
-            <button class="add disabled" data-testid="add-hoodie">Notify me</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
-      <div class="prod reveal" data-testid="prod-vest">
-        <div class="art-panel" style="background:linear-gradient(160deg,#F4B7B3,var(--red))">
-          <div class="badge soon">Race drop</div>
-          <div class="obj" style="font-family:Anton,Impact,sans-serif;font-style:italic;font-size:52px;color:rgba(255,241,201,.86);letter-spacing:-.02em;text-transform:uppercase">Race Vest</div>
-        </div>
-        <div class="body">
-          <div class="cat">Performance · Race</div>
-          <h3>Run For Sudan Vest</h3>
-          <div class="price">£42</div>
-          <div class="swatches"><span class="sw green"></span><span class="sw cream"></span></div>
-          <div class="foot">
-            <button class="add disabled" data-testid="add-vest">Notify me</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
-      <div class="prod reveal" data-testid="prod-poster">
-        <div class="art-panel" style="background:url('/img/rfs2_left.jpg') center/cover no-repeat">
-          <div class="badge soon">Limited</div>
-        </div>
-        <div class="body">
-          <div class="cat">Art · A2 print</div>
-          <h3>Run For Sudan Poster</h3>
-          <div class="price">£28</div>
-          <div class="swatches"><span class="sw cream"></span><span class="sw green"></span></div>
-          <div class="foot">
-            <button class="add" data-testid="add-poster">Add to bag</button>
-            <button class="heart" aria-label="Save">♡</button>
-          </div>
-        </div>
-      </div>
+    <h2 id="colophon-title">End of<br>Issue 001</h2>
+    <div class="colophon-notes">
+      <p><strong>Collection notes</strong>Garments, development studies and graphic language from Nile Active Collection 001.</p>
+      <p><strong>Documentary archive</strong>Run for Sudan imagery featuring Mahamed Mahamed, Koumi and a local athlete.</p>
+      <p><strong>Arabic artwork</strong>Commissioned <span lang="ar" dir="rtl">الحركة بركة</span> compositions reproduced as supplied.</p>
+      <p><strong>Continue</strong><a href="https://instagram.com/nile.active">Instagram ↗</a><a href="/nile.html">Main Nile Active site ↗</a></p>
     </div>
-  </section>
-
-  <div class="cta-row light reveal" data-testid="store-cta">
-    <div>
-      <h3 style="color:var(--green-deep)">Wear the movement.</h3>
-      <p style="color:rgba(5,59,34,.7)">Follow the drops on Instagram — most pieces sell out inside a week.</p>
+    <div class="colophon-close">
+      <img src="/img/store/issue-001/calligraphy-linework.png" alt="الحركة بركة" width="717" height="320" loading="lazy">
+      <p>Movement is blessing.</p>
     </div>
-    <div class="cta-actions">
-      <a class="btn fill-dark" href="https://instagram.com/nile.active" data-testid="cta-instagram">Follow @nile.active</a>
-      <a class="btn line-dark" href="/impact.html" data-testid="cta-impact">Where it goes</a>
-    </div>
-  </div>
-</main>
+    <div class="end-mark"><span>© Nile Active</span><span>Issue 001</span><span>End</span></div>
+  </footer>
 
-<div data-shell="footer" data-theme="light"></div>
-<script src="/assets/nile-shell.js"></script>
+  <script src="/assets/store-issue-001.js"></script>
 </body>
 </html>
